@@ -1,0 +1,11 @@
+node_modules/
+dist/
+backups/
+src/voices/
+src/bgms/
+.env.owner
+.env*.local
+docs/OWNER_TOOLS.md
+*.paschia-save.json
+*.save.json
+rashia-kitchen-*.png

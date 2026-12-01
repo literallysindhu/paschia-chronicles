@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "audioStandard": {
+    "sampleRateHz": 44100,
+    "channels": 1,
+    "targetLufs": -16,
+    "format": "mp3",
+    "notes": "Studio-clean mono dialogue without metallic compression, echo, or abrupt cuts. Preserve natural human breath and conversational cadence."
+  },
+  "characters": {
+    "elfie": {
+      "name": "Elfie",
+      "pronouns": "she/her",
+      "ageRange": "Early 20s",
+      "castingBrief": "A young woman with a naturally youthful, warm, expressive, conversational voice. Slightly playful and genuinely heartfelt — sounds like a close friend talking beside a glowing hearth, never like a narrator reading a script.",
+      "vocalTraits": [
+        "natural conversational rhythm",
+        "warm smile audible in the voice",
+        "gentle breathiness on tender lines",
+        "bright upward inflection when excited or welcoming"
+      ],
+      "providers": {
+        "elevenlabs": {
+          "model": "eleven_v3",
+          "voiceId": "EXAVITQu4vr4xnSDxMaL",
+          "voiceName": "Sarah (warm expressive young female — swap with your favorite ElevenLabs voice ID)",
+          "stability": 0.42,
+          "similarityBoost": 0.78,
+          "style": 0.35
+        },
+        "gemini": {
+          "model": "gemini-2.5-pro-preview-tts",
+          "voiceName": "Leda",
+          "personaPrompt": "Act as Elfie, a warm, youthful, expressive young woman in a cozy animated Christmas film. Speak naturally with genuine emotion, subtle breath, conversational pacing, and affectionate warmth — never robotic or read aloud."
+        }
+      }
+    },
+    "rashia": {
+      "name": "Rashia",
+      "pronouns": "she/her",
+      "ageRange": "Mid 20s",
+      "castingBrief": "A gentle, soft-spoken woman. Early in her quest she is under the weather — soft, tired, slightly breathy, sleepy yet deeply kind. As she drinks the soup and recovers, her voice gradually blooms with warmth, relief, and quiet joy.",
+      "vocalTraits": [
+        "soft, gentle, comforting timbre",
+        "tired, breathy, slightly hushed when ill",
+        "blooming warmth and bright relief as she recovers"
+      ],
+      "providers": {
+        "elevenlabs": {
+          "model": "eleven_v3",
+          "voiceId": "MF3mGyEYCl7XYWbV9V6O",
+          "voiceName": "Elli (gentle soft female — swap with your preferred ElevenLabs voice ID)",
+          "stability": 0.38,
+          "similarityBoost": 0.75,
+          "style": 0.32
+        },
+        "gemini": {
+          "model": "gemini-2.5-pro-preview-tts",
+          "voiceName": "Vindemiatrix",
+          "personaPrompt": "Act as Rashia, a gentle, soft-spoken young woman in an animated Christmas story. When ill, sound softly tired, slightly breathy, and sleepy yet warm. When recovering, let genuine warmth, relief, and gentle joy shine naturally through your voice."
+        }
+      }
+    },
+    "murph": {
+      "name": "Murph",
+      "pronouns": "he/him",
+      "ageRange": "Youthful / spirited companion",
+      "castingBrief": "Expressive, playful, curious, and slightly quirky with memorable charm. Naturally animated and upbeat without becoming cartoonishly shrill or annoying.",
+      "vocalTraits": [
+        "lively, inquisitive cadence",
+        "playful grin in delivery",
+        "quick, eager transitions without sounding hyperactive"
+      ],
+      "providers": {
+        "elevenlabs": {
+          "model": "eleven_v3",
+          "voiceId": "TX3LPaxmHKxFdv7VOQHJ",
+          "voiceName": "Liam (lively youthful male — swap with your preferred ElevenLabs voice ID)",
+          "stability": 0.36,
+          "similarityBoost": 0.76,
+          "style": 0.45
+        },
+        "gemini": {
+          "model": "gemini-2.5-pro-preview-tts",
+          "voiceName": "Puck",
+          "personaPrompt": "Act as Murph, a playful, curious, slightly quirky animated-film companion. Sound naturally animated, energetic, warm, and mischievous without being cartoonishly annoying."
+        }
+      }
+    },
+    "shopkeeper": {
+      "name": "Shopkeeper",
+      "pronouns": "he/him",
+      "ageRange": "40s–50s",
+      "castingBrief": "A genuine, mature, grounded townsman. Warm and conversational by nature, carrying real weariness and quiet heartache after Christmas is stolen, then genuine relief and heartfelt warmth as Paschia recovers.",
+      "vocalTraits": [
+        "rich, natural baritone warmth",
+        "conversational, unhurried phrasing",
+        "subtle weary sigh during the aftermath of the theft",
+        "sincere relief and joy when warmth returns"
+      ],
+      "providers": {
+        "elevenlabs": {
+          "model": "eleven_v3",
+          "voiceId": "onwK4e9ZLuTAKqWW03F9",
+          "voiceName": "Daniel (mature warm male — swap with your preferred ElevenLabs voice ID)",
+          "stability": 0.45,
+          "similarityBoost": 0.8,
+          "style": 0.3
+        },
+        "gemini": {
+          "model": "gemini-2.5-pro-preview-tts",
+          "voiceName": "Charon",
+          "personaPrompt": "Act as the Paschia Shopkeeper, a mature, warm, grounded man. Speak naturally with human breath and conversational rhythm; sound genuinely weary and quietly heavy-hearted when Christmas is gone, and warmly relieved when joy returns."
+        }
+      }
+    },
+    "narrator": {
+      "name": "Narrator",
+      "pronouns": "neutral",
+      "ageRange": "Timeless storybook teller",
+      "castingBrief": "A professional animated-film or prestige audiobook narrator telling a cherished Christmas story beside a fire. Warm, expressive, cinematic, emotionally resonant — never flat or mechanical.",
+      "vocalTraits": [
+        "cinematic storybook pacing with natural pauses",
+        "intimate fireside warmth",
+        "subtle emotional swell on magical moments"
+      ],
+      "providers": {
+        "elevenlabs": {
+          "model": "eleven_v3",
+          "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+          "voiceName": "George (warm cinematic British storyteller — swap with your preferred ElevenLabs voice ID)",
+          "stability": 0.48,
+          "similarityBoost": 0.8,
+          "style": 0.38
+        },
+        "gemini": {
+          "model": "gemini-2.5-pro-preview-tts",
+          "voiceName": "Sulafat",
+          "personaPrompt": "Act as the Narrator of an animated Christmas film. Deliver the line with cinematic warmth, natural storybook phrasing, gentle pauses, and emotional depth — like telling a treasured winter tale aloud."
+        }
+      }
+    },
+    "grinch": {
+      "name": "You (The Grinch)",
+      "pronouns": "he/him",
+      "ageRange": "30s–40s",
+      "castingBrief": "Dry, wry, slightly gruff, observant, and guarded — with a softening inner warmth that sneaks through as he watches Paschia and decides to make Rashia's soup himself. Inner thoughts should feel intimate and understated.",
+      "vocalTraits": [
+        "dry, understated wit",
+        "slightly gravelly, low conversational voice",
+        "softened, sincere vulnerability when realizing joy is the missing ingredient"
+      ],
+      "providers": {
+        "elevenlabs": {
+          "model": "eleven_v3",
+          "voiceId": "N2lVS1w4EtoT3dr4eOWO",
+          "voiceName": "Callum (gravelly expressive male — swap with your preferred ElevenLabs voice ID)",
+          "stability": 0.4,
+          "similarityBoost": 0.78,
+          "style": 0.35
+        },
+        "gemini": {
+          "model": "gemini-2.5-pro-preview-tts",
+          "voiceName": "Fenrir",
+          "personaPrompt": "Act as a wry, slightly gruff, guarded character in an animated Christmas film whose heart is quietly softening. Keep inner thoughts intimate, dry, and human; let genuine determination and quiet warmth come through when he chooses kindness."
+        }
+      }
+    },
+    "arthur": {
+      "name": "Arthur",
+      "pronouns": "he/him",
+      "ageRange": "50s–60s",
+      "castingBrief": "Gentle, theatrical yet humble older townsman with quiet dignity and heartfelt gratitude.",
+      "vocalTraits": [
+        "soft, expressive, slightly theatrical cadence",
+        "genuine tenderness and gratitude"
+      ],
+      "providers": {
+        "elevenlabs": {
+          "model": "eleven_v3",
+          "voiceId": "pNInz6obpgDQGcFmaJgB",
+          "voiceName": "Adam (warm mature male — swap with your preferred ElevenLabs voice ID)",
+          "stability": 0.48,
+          "similarityBoost": 0.78,
+          "style": 0.28
+        },
+        "gemini": {
+          "model": "gemini-2.5-pro-preview-tts",
+          "voiceName": "Orus",
+          "personaPrompt": "Act as Arthur, a gentle, humble, slightly theatrical older man in an animated Christmas story. Speak with natural warmth, quiet emotion, and human cadence."
+        }
+      }
+    },
+    "townsfolk": {
+      "name": "Paschia Townsfolk",
+      "pronouns": "varies",
+      "ageRange": "Adult",
+      "castingBrief": "Friendly, natural village voices — warm neighborly chatter in Paschia's square.",
+      "vocalTraits": [
+        "natural neighborly warmth",
+        "relaxed conversational delivery"
+      ],
+      "providers": {
+        "elevenlabs": {
+          "model": "eleven_v3",
+          "voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+          "voiceName": "Alice (natural friendly villager — swap with your preferred ElevenLabs voice ID)",
+          "stability": 0.45,
+          "similarityBoost": 0.76,
+          "style": 0.3
+        },
+        "gemini": {
+          "model": "gemini-2.5-pro-preview-tts",
+          "voiceName": "Aoede",
+          "personaPrompt": "Act as a friendly, genuine townsfolk resident in a cozy winter village. Speak conversationally with warmth and natural rhythm."
+        }
+      }
+    }
+  }
+}

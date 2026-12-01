@@ -1,0 +1,179 @@
+A CHRISTMAS STORY — COMPLETE DIALOGUE SCRIPT
+============================================
+
+=== MISSING DIALOGUES (NEED RECORDING) ===
+
+Narrator: Paschia is a small, dull town of people making ends meet, doing everyday chores.
+Narrator: But in winter, and at Christmas, the entire town lights up: trees decorated, lights everywhere, kids playing in the street.
+Narrator: December 2026. A stranger arrives.
+Narrator: Christmas is about giving.
+Narrator: Christmas is about helping.
+
+Murph: *Yip!*
+Murph: *Yip! Purr...*
+
+============================================
+FULL DIALOGUE SCRIPT (ALREADY RECORDED BELOW)
+============================================
+
+=== OPENING LETTER ===
+
+Elfie: Dear whoever finds this,
+Elfie: There's a little town that only seems to remember how to be happy in December.
+Elfie: Its streets smell like cinnamon, its windows glow long after sunset, and every year, someone wishes upon the star above its Christmas tree.
+Elfie: But this year, something went wrong.
+Elfie: And this is where our story begins.
+
+=== INTERACTIVE LETTER (AFTER NEW GAME) ===
+
+Elfie: Dear Grinch, I know what you intend to do this Christmas.
+Elfie: You may take the presents. You may silence the bells. You may even steal the star.
+Elfie: But I wonder... can you steal what lives within their hearts?
+Elfie: Perhaps this winter, you'll discover that Christmas was never yours to take. Some things can only be found when you stop looking for them.
+Elfie: Good luck, Grinch. You'll need it.
+
+=== ELFIE'S COTTAGE (FIRST VISIT) ===
+
+Grinch (thought): That star...
+Grinch (thought): Everyone seems awfully fond of it.
+Grinch (thought): I wonder what would happen if it simply... disappeared.
+Grinch (thought): No Christmas. No cheer. No annoying little—
+Elfie: HI!
+Elfie: Hi! I didn't see you standing there!
+Grinch: ...Hello.
+Elfie: Come in, come in! You're just in time!
+Grinch (thought): Right. Act normal.
+Elfie: Oh! A visitor! Come in, come in. You look frozen.
+Grinch (thought): Bah. Christmas.
+Elfie: I'm making hot chocolate, but I'm out of ingredients. Could you fetch some from the market?
+Elfie: The market is straight up the main street—just ask the shopkeeper for hot chocolate ingredients.
+Elfie: Wonderful! Sit tight, this will only take a moment.
+
+=== PASCHIA TOWN (WARM) ===
+
+Baker: Fresh gingerbread and warm loaves all evening—nothing beats Paschia in December!
+Child 1: Watch out! We're building the biggest snowman on the whole street!
+Child 2: Did you see the giant Christmas tree in the market? The star shines all the way to our roof!
+Caroler: Every lantern we hang makes the winter night feel a little kinder.
+Villager 1: The hot cocoa stall smells amazing tonight. Everyone gathers around the big tree.
+Villager 2: My arms are full of ribbons and pine wreaths, and I still want one more mug of cocoa!
+Elder: Paschia doesn't have much, stranger, but at Christmas we make sure nobody goes cold.
+Paschia Town Board: Paschia: a small town with a big heart. Winter Market open north of Main Street!
+Welcome Sign: Welcome to Paschia — may your winter stay warm and bright.
+
+=== MARKETPLACE (FIRST VISIT) ===
+
+Arthur: hello.. I just got back home from the city,, with no wages nor a role. is there any stale bread?
+Shopkeeper: Oh my, yes dear. Take this hot loaf of bread and soup.
+Arthur: Oh, I couldn't... I haven't a single coin.
+Shopkeeper: Nonsense. Nobody walks away from my stall hungry, not on a night like this.
+Arthur: Thank you... truly. You have no idea what this means.
+Grinch (thought): (Why does that feel so... strange?)
+Shopkeeper: And what can I get for you, dear? ... Here, for Elfie's cocoa. Mind the cold.
+Shopkeeper: And here are your hot chocolate ingredients. Hurry back to Elfie before they get cold!
+Narrator: Christmas is about giving
+Narrator: Received: Hot chocolate ingredients.
+
+=== AFTER THE STAR IS STOLEN (MURPH & COLD PASCHIA) ===
+
+Grinch (thought): (...Wait. Where did you come from?)
+Grinch (thought): (...He's warm. Like the embers before they died.)
+Murph: *Yip!* (The little orange fox hops down, tail wagging, and looks out toward the quiet, cold streets of Paschia. He wants you to talk to the townsfolk.)
+Grinch (thought): (Why is everyone so sad...? It's just Christmas.)
+Grinch (thought): (...Why is he all happy?)
+Murph: *Yip!* (Murph glances down Main Street toward the blue-shuttered cottage—Rashia's House—and trots eagerly ahead for you to follow.)
+
+Baker: My hearth went stone cold right in the middle of baking... the loaves won't even rise anymore.
+Baker: Every lantern on Main Street flickered out all at once, starting from the lane up to Elfie's cottage.
+Baker: Without that warm glow, even the scent of cinnamon feels like it vanished into thin air.
+Baker: Do you think Elfie is alright up there? Nobody has seen her lamp since the sky went grey.
+
+Child 1: Hey... why did all the lights go out? The snow isn't fun anymore, it's just freezing.
+Child 1: Our snowman doesn't sparkle at all now. Even the bells stopped ringing.
+Child 1: Is Christmas really gone? I didn't even get to hang my second paper star...
+Child 1: Wait—who's that little orange fox following you? He's the only warm thing I've seen all night!
+
+Child 2: The giant tree in the market went dark in one blink... it scared me a little.
+Child 2: I kept looking toward Elfie's roof hoping her round attic window would glow again, but it's empty.
+Child 2: My mittens are freezing through. Everyone went quiet as soon as the star disappeared.
+Child 2: If someone finds the light again... do you think our wishes will still come true?
+
+Caroler: We were halfway through a carol when the string lights died overhead. Nobody could finish the verse.
+Caroler: It feels like the whole heart of Paschia just stopped beating for a second.
+Caroler: I walked past the cottage lane earlier—the golden sparkle over the eaves is completely gone.
+Caroler: I'm still holding my songbook, just in case. Maybe we'll have a reason to sing again.
+
+Villager 1: I tried relighting the braziers in the square, stranger, but the embers just die back to grey ash.
+Villager 1: First the cottage aura went dark, then every streetlamp down Main Street snuffed out one by one.
+Villager 1: Paschia's had hard winters before, sure, but I've never felt a cold this hollow.
+Villager 1: If Elfie's star really was taken, this whole town's going to stay frozen until someone makes it right.
+
+Villager 2: All the market stalls shut down early—the ribbons and wreaths look like faded paper in this light.
+Villager 2: People worked all season just to make one warm week for the kids, and now it's all grey.
+Villager 2: Even the hot cocoa stall stopped steaming. Everything feels heavy and still.
+Villager 2: That little fox with you has a spark on his collar... hang onto whatever warmth you've got left.
+
+Elder: I remember Paschia before Elfie hung her star... quiet, grey, everyone keeping their heads down.
+Elder: Whatever swept through town came straight down from Elfie's hill. Even the snow slowed down.
+Elder: Don't look so guilty—or maybe you should. Funny thing about kindness, though: it never truly dies out.
+Elder: Listen to that little fox beside you, stranger. Sometimes a small spark is how winter turns back around.
+
+Shopkeeper: Oh dear... my soup pot went lukewarm right after you left, and every lamp in the square died.
+Shopkeeper: Poor Arthur just got home to his cabin, and then his window went dark along with the rest of town.
+Shopkeeper: I've never seen Paschia lose its glow like this. Something awful happened up at Elfie's cottage.
+Shopkeeper: Oh—what a precious little fox you've got there! He's glowing like a tiny piece of the old star.
+
+=== RASHIA'S QUEST ===
+
+Rashia: ...I wish I had a little soup...
+Grinch (thought): (A child. Alone. With nothing but a glass of water.)
+Rashia: Oh... hello. Sorry, I can't get up to say hello properly.
+Grinch: ...Who is looking after you?
+Rashia: Just me, today. It's all right.
+Rashia: If you're going out... could you tell someone I'd love some soup? Just a little.
+
+=== MARKETPLACE (SECOND VISIT — TELLING THE SHOPKEEPER) ===
+
+Shopkeeper: Oh... it's you again. The market feels so grey lately. What brings you here, dear?
+Shopkeeper: Sick? Who, dear? Tell me properly.
+Shopkeeper: Rashia? Oh, little Rashia! What is wrong with her?
+Shopkeeper: Not well how, dear? Is anyone looking after her?
+Shopkeeper: Oh, that poor child. What does she need?
+Shopkeeper: Something to eat? Did she ask for anything in particular, dear?
+Shopkeeper: Poor Rashia... Thank you for telling me, dear.
+Shopkeeper: But I am afraid I am too stripped of joy to make soup right now. Joy is the essence of this flavour, and I have none left to give.
+Grinch (thought): (...nothing but water.)
+Grinch: I'll make the soup myself.
+Shopkeeper: You... would? Oh, dear. Then wait.
+Grinch (thought): Huh. The town regained some colour.
+Grinch (thought): (Only a little. But it is there.)
+Shopkeeper: Here is my old winter soup book. Everything you need grows in Pinewhistle Wood, just past the market. The path is wide and friendly, dear. You cannot miss it.
+Narrator: Received: Recipe Book
+
+=== PINEWHISTLE WOOD (FOREST) ===
+
+Pinewhistle Wood Trail Map: Welcome to Pinewhistle Wood! A gentle winter loop connects Herb Meadow, the Old Garden, Frozen Pond, Stream Bridge, Root Grove, Hearthcap Log Grove, and Lookout Hill, bringing you right back to the arch.
+Hand-Painted Garden Sign: Take what you need, leave a little for the birds, and stay warm.
+Carved Leaning Stone: A weathered heart is carved into the mossy rock with two faint initials: S + P. Someone loved this quiet grove.
+Lost Wool Mitten: A single striped red mitten sits beside a half-buried thermos on the picnic table. Still faintly smelling of cinnamon.
+Stacked Stone Shrine: Seven smooth winter stones balanced carefully with a bright red ribbon tied around the base for safe travels.
+Lookout Hill: From here you can see all of snow-covered Paschia and the tall market tree twinkling softly in the valley. A quiet breath of winter air steadies your hands.
+Grinch (thought): That should be enough. Now... how does one make soup?
+Narrator: All 5 soup ingredients gathered!
+
+=== RASHIA'S KITCHEN (COOKING & SERVING) ===
+
+Grinch (thought): (Right. Soup. How hard can it be?)
+Rashia: Oh... hello, little fox.
+Rashia: You're so warm.
+Grinch (thought): (...Even the fox knows what she needs.)
+Rashia: ...that smells like home.
+Grinch (thought): (Warm water. Nothing else. It tastes of... nothing.)
+Grinch (thought): (...Warm.)
+Rashia: ...It's warm. It tastes like home.
+Rashia: Thank you, Mister Grinch.
+Rashia: Everyone says you're mean. But... you're a nice person. Thank you for making Christmas a little warmer for me.
+Grinch (thought): (...Nice. Huh.)
+Rashia's Wish Tag: "I wish for a warm bowl of soup, and for the Grinch to have a Christmas too."
+Grinch (thought): (...She wished for me too?)
+Narrator: Christmas is about Helping

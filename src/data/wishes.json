@@ -1,0 +1,42 @@
+{
+  "generic": [
+    { "id": "generic-01", "wish": "Snow on Christmas morning" },
+    { "id": "generic-02", "wish": "A puppy" },
+    { "id": "generic-03", "wish": "Grandma to get well" },
+    { "id": "generic-04", "wish": "To be brave" },
+    { "id": "generic-05", "wish": "More books" },
+    { "id": "generic-06", "wish": "Warm socks" },
+    { "id": "generic-07", "wish": "A friend" },
+    { "id": "generic-08", "wish": "Fresh bread every week" },
+    { "id": "generic-09", "wish": "A wooden sled" },
+    { "id": "generic-10", "wish": "No more leaking roof" },
+    { "id": "generic-11", "wish": "A red wool scarf" },
+    { "id": "generic-12", "wish": "To hear dad laugh again" },
+    { "id": "generic-13", "wish": "Sweet peppermint cocoa" },
+    { "id": "generic-14", "wish": "Peace in Paschia" },
+    { "id": "generic-15", "wish": "A music box" },
+    { "id": "generic-16", "wish": "Kindness for strangers" },
+    { "id": "generic-17", "wish": "A lantern that never dims" },
+    { "id": "generic-18", "wish": "Warm mittens" },
+    { "id": "generic-19", "wish": "A letter from afar" },
+    { "id": "generic-20", "wish": "More starry nights" },
+    { "id": "generic-21", "wish": "A tiny toy train" },
+    { "id": "generic-22", "wish": "Firewood to last the winter" },
+    { "id": "generic-23", "wish": "A cozy quilt" },
+    { "id": "generic-24", "wish": "To learn to bake pies" },
+    { "id": "generic-25", "wish": "A bright new year" },
+    { "id": "generic-26", "wish": "Good health for the baker" },
+    { "id": "generic-27", "wish": "Someone to share soup with" },
+    { "id": "generic-28", "wish": "A silver bell" },
+    { "id": "generic-29", "wish": "Gentle snowfall" },
+    { "id": "generic-30", "wish": "That nobody feels forgotten" }
+  ],
+  "named": [
+    { "id": "rashia", "name": "Rashia", "preview": "I just want to...", "wish": "I just want to feel better." },
+    { "id": "arthur", "name": "Arthur", "preview": "I wish someone...", "wish": "I wish someone would give me a role." },
+    { "id": "louis", "name": "Louis", "preview": "I wish I could...", "wish": "I wish I could see her one more time." },
+    { "id": "carol", "name": "Carol", "preview": "I wish I wasn't...", "wish": "I wish I wasn't alone this Christmas." },
+    { "id": "ravi", "name": "Ravi", "preview": "I wish I was...", "wish": "I wish I was home." },
+    { "id": "neighbour", "name": "A neighbour", "preview": "I wish this town...", "wish": "I wish this town could keep its hope." }
+  ]
+}

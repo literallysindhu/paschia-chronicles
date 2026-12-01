@@ -1,0 +1,118 @@
+{
+  "questId": "forest-ingredients",
+  "questTitle": "Ingredients from the Wood",
+  "woodName": "Pinewhistle Wood",
+  "woodSubtitle": "Loop Trail & Winter Clearing",
+  "config": {
+    "showIngredientBlipsOnRadar": true,
+    "radarBlipRange": 50,
+    "showWaypointToNearest": true,
+    "idleHintSeconds": 25,
+    "holdGatherSeconds": 1.0,
+    "warmthGainPerPickup": 0.03,
+    "localBloomRadius": 20
+  },
+  "objectives": {
+    "gatherPrefix": "Gather the ingredients for Rashia's soup",
+    "cookNext": "Cook the soup (coming next)"
+  },
+  "ingredients": [
+    {
+      "id": "thyme",
+      "flagKey": "hasThyme",
+      "name": "Winter Thyme",
+      "pickPrompt": "Hold E to pick the thyme",
+      "alreadyHaveLine": "Enough for today.",
+      "toastFormat": "Collected: Winter Thyme ({count}/5)",
+      "murphReaction": "*Yip!* (Murph sniffs the fragrant thyme sprig and bounces happily in the snow.)"
+    },
+    {
+      "id": "carrots",
+      "flagKey": "hasCarrots",
+      "name": "Golden Carrots",
+      "pickPrompt": "Hold E to pull the golden carrots",
+      "alreadyHaveLine": "Enough for today.",
+      "toastFormat": "Collected: Golden Carrots ({count}/5)",
+      "murphReaction": "*Yip!* (Murph bats playfully at a leafy carrot top, tail wagging fast.)"
+    },
+    {
+      "id": "leeks",
+      "flagKey": "hasLeeks",
+      "name": "Frost Leeks",
+      "pickPrompt": "Hold E to gather the frost leeks",
+      "alreadyHaveLine": "Enough for today.",
+      "toastFormat": "Collected: Frost Leeks ({count}/5)",
+      "murphReaction": "*Yip!* (Murph watches the grazing deer across the pond, then trots happily back to you.)"
+    },
+    {
+      "id": "potatoes",
+      "flagKey": "hasPotatoes",
+      "name": "Winter Potatoes",
+      "pickPrompt": "Hold E to dig up the winter potatoes",
+      "alreadyHaveLine": "Enough for today.",
+      "toastFormat": "Collected: Winter Potatoes ({count}/5)",
+      "murphReaction": "*Yip!* (Murph digs a tiny extra puff of snow beside you, proud to help.)"
+    },
+    {
+      "id": "mushrooms",
+      "flagKey": "hasMushrooms",
+      "name": "Hearthcap Mushrooms",
+      "pickPrompt": "Hold E to gather the hearthcap mushrooms",
+      "alreadyHaveLine": "Enough for today.",
+      "toastFormat": "Collected: Hearthcap Mushrooms ({count}/5)",
+      "murphReaction": "*Yip!* (Murph tilts his head at the tiny glowing red caps while the owl hoots softly overhead.)"
+    }
+  ],
+  "flavour": {
+    "mapBoard": {
+      "speaker": "Pinewhistle Wood Trail Map",
+      "text": "Welcome to Pinewhistle Wood! A gentle winter loop connects Herb Meadow, the Old Garden, Frozen Pond, Stream Bridge, Root Grove, Hearthcap Log Grove, and Lookout Hill, bringing you right back to the arch."
+    },
+    "scarecrowSign": {
+      "speaker": "Hand-Painted Garden Sign",
+      "text": "Take what you need, leave a little for the birds, and stay warm."
+    },
+    "heartStone": {
+      "speaker": "Carved Leaning Stone",
+      "text": "A weathered heart is carved into the mossy rock with two faint initials: S + P. Someone loved this quiet grove."
+    },
+    "abandonedMitten": {
+      "speaker": "Lost Wool Mitten",
+      "text": "A single striped red mitten sits beside a half-buried thermos on the picnic table. Still faintly smelling of cinnamon."
+    },
+    "stoneShrine": {
+      "speaker": "Stacked Stone Shrine",
+      "text": "Seven smooth winter stones balanced carefully with a bright red ribbon tied around the base for safe travels."
+    },
+    "lookoutBench": {
+      "speaker": "Lookout Hill",
+      "text": "From here you can see all of snow-covered Paschia and the tall market tree twinkling softly in the valley. A quiet breath of winter air steadies your hands.",
+      "checkpointName": "checkpoint: lookout-hill",
+      "savedToast": "Rested at Lookout Hill. Checkpoint saved."
+    }
+  },
+  "murphHintToast": "Murph trots ahead and yips softly toward an ingredient!",
+  "completionCutscene": {
+    "id": "forest-ingredients-complete",
+    "toastText": "All 5 soup ingredients gathered!",
+    "lines": {
+      "grinch_basket": {
+        "speaker": "Grinch",
+        "text": "That should be enough. Now... how does one make soup?",
+        "thought": true
+      }
+    },
+    "steps": [
+      { "type": "vignette", "mode": "warm" },
+      { "type": "music", "action": "swell", "duration": 2.6 },
+      { "type": "callback", "name": "murphCelebrateSpin" },
+      { "type": "callback", "name": "forestGlowPulse" },
+      { "type": "wait", "duration": 1.35 },
+      { "type": "dialogue", "lineId": "grinch_basket" },
+      { "type": "vignette", "mode": "none" },
+      { "type": "callback", "name": "finishForestQuest" },
+      { "type": "toast", "text": "All 5 soup ingredients gathered!", "duration": 3.8 }
+    ]
+  }
+}
+

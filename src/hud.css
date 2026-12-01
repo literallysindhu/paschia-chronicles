@@ -1,0 +1,453 @@
+/* ============================================================================
+   A Christmas Story — Redesigned In-Game HUD Layout (UI Only)
+   Top-centre kept clear; Objective top-left; Collapsible Checklist top-right;
+   Slim toast top-centre; Contextual hint bottom-centre; Keybind strip bottom-right;
+   Radar bottom-left; Validator docked above radar (hidden by default).
+   ============================================================================ */
+
+:root {
+  --hud-margin: 20px;
+  --hud-glass-bg: rgba(20, 30, 50, 0.78);
+  --hud-parchment-bg: rgba(247, 236, 212, 0.9);
+  --hud-gold-border: rgba(245, 216, 150, 0.58);
+  --hud-gold-accent: #e4b54a;
+  --hud-radius: 14px;
+  --hud-blur: 10px;
+}
+
+/* Smooth 300ms HUD hide during cutscenes */
+#objective,
+#cooking-hud,
+#kitchen-keybind-strip,
+#radar {
+  transition: opacity 0.3s ease, transform 0.2s ease, max-height 0.2s ease;
+}
+
+#app.cutscene-hud-hidden #objective,
+#app.cutscene-hud-hidden #cooking-hud,
+#app.cutscene-hud-hidden #kitchen-keybind-strip,
+#app.cutscene-hud-hidden #radar {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* TOP LEFT: Refined Minimal Storybook Quest HUD */
+#objective {
+  position: absolute;
+  z-index: 3;
+  top: 22px;
+  left: 24px;
+  transform: none;
+  width: min(304px, calc(100vw - 44px));
+  padding: 10px 14px 11px 15px;
+  border: 1px solid rgba(255, 245, 224, 0.08);
+  border-left: 2px solid rgba(214, 175, 96, 0.72);
+  border-radius: 6px;
+  background: rgba(11, 17, 30, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 8px 22px rgba(4, 8, 18, 0.36);
+  text-align: left;
+  pointer-events: none;
+}
+
+.objective-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+
+.objective-star {
+  font-size: 9.5px;
+  line-height: 1;
+  color: #cfa960;
+  opacity: 0.9;
+  transition: color 0.35s ease, text-shadow 0.35s ease;
+}
+
+#objective small,
+#objective-label {
+  display: inline-block;
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(216, 184, 118, 0.88);
+  line-height: 1.1;
+}
+
+.objective-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+#objective-text {
+  display: block;
+  flex: 1 1 auto;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.32;
+  letter-spacing: 0.01em;
+  color: #f4efe4;
+  white-space: normal;
+}
+
+#objective-count {
+  flex: 0 0 auto;
+  display: none;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  color: rgba(218, 184, 114, 0.92);
+  transition: color 0.28s ease, text-shadow 0.28s ease;
+}
+
+#objective-count.visible {
+  display: inline-block;
+}
+
+#objective-count.bumped {
+  color: #fff0c4;
+  text-shadow: 0 0 10px rgba(240, 198, 108, 0.65);
+}
+
+#objective-progress-wrap {
+  display: none;
+  width: 100%;
+  height: 2px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: rgba(244, 236, 218, 0.12);
+  overflow: hidden;
+}
+
+#objective-progress-wrap.visible {
+  display: block;
+}
+
+#objective-progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(196, 154, 76, 0.85), rgba(242, 214, 146, 0.95));
+  transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease;
+}
+
+#quest-tracker {
+  display: none !important;
+}
+
+/* Smooth fade + 10px downward slide when a new objective appears */
+#objective.changed {
+  animation: objective-enter 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#objective.changed .objective-star {
+  animation: objective-star-shimmer 0.85s ease-out;
+}
+
+#objective.completed {
+  border-left-color: #f3d286;
+  box-shadow: 0 8px 24px rgba(4, 8, 18, 0.38), -2px 0 14px rgba(240, 198, 108, 0.32);
+}
+
+@keyframes objective-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes objective-star-shimmer {
+  0% { color: #cfa960; text-shadow: none; }
+  40% { color: #fff4cf; text-shadow: 0 0 12px rgba(246, 206, 118, 0.85); }
+  100% { color: #cfa960; text-shadow: none; }
+}
+
+/* TOP RIGHT: Compact Collapsible Quest Pill (default collapsed: "✦ A BOWL FOR RASHIA  2/9 ▾") */
+#cooking-hud {
+  position: absolute;
+  z-index: 4;
+  top: 22px;
+  right: 24px;
+  left: auto;
+  transform: none;
+  width: min(276px, calc(100vw - 44px));
+  padding: 9px 13px 10px 14px;
+  border: 1px solid rgba(255, 245, 224, 0.08);
+  border-left: 2px solid rgba(214, 175, 96, 0.72);
+  border-radius: 6px;
+  background: rgba(11, 17, 30, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 8px 22px rgba(4, 8, 18, 0.36);
+  color: #f4efe4;
+  pointer-events: auto;
+  display: none;
+  transition: opacity 0.28s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+#cooking-hud.visible {
+  display: block;
+}
+
+#cooking-hud.step-done {
+  border-left-color: #f4d68c;
+  box-shadow: 0 8px 24px rgba(4, 8, 18, 0.4), -2px 0 14px rgba(240, 198, 108, 0.36);
+}
+
+.cooking-hud-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.cooking-hud-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#cooking-hud small {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: rgba(218, 184, 114, 0.92);
+}
+
+.cooking-hud-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  color: rgba(244, 226, 180, 0.92);
+}
+
+#cooking-hud-wayfinding {
+  margin: 8px 0 6px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  background: rgba(218, 184, 114, 0.09);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.35;
+  color: rgba(242, 232, 210, 0.86);
+}
+
+#cooking-hud-list {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  overflow: hidden;
+  max-height: 360px;
+  transition: max-height 0.22s ease, opacity 0.22s ease;
+}
+
+#cooking-hud-list li {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 13.5px;
+  line-height: 1.32;
+  padding: 3px 7px;
+  border-radius: 4px;
+  border-left: 2px solid transparent;
+  color: rgba(232, 224, 208, 0.56);
+  white-space: normal;
+}
+
+#cooking-hud-list li.done {
+  color: rgba(164, 214, 174, 0.78);
+  text-decoration: line-through;
+}
+
+#cooking-hud-list li.current {
+  color: #fbf4e4;
+  font-weight: 600;
+  background: rgba(218, 184, 114, 0.14);
+  border-left-color: #d8b264;
+}
+
+/* Unified lower-center dialogue: hide continue hint for non-blocking ambient lines, dim secondary HUD when speaking */
+#dialogue.ambient-line small {
+  display: none !important;
+}
+
+#bark-subtitle {
+  display: none !important;
+}
+
+#app.dialogue-active #cooking-hud,
+#app.dialogue-active #kitchen-keybind-strip,
+#app.dialogue-active #radar {
+  opacity: 0.42;
+}
+
+/* Collapsed state: show ONLY compact quest pill ("✦ A BOWL FOR RASHIA  2/9 ▾") */
+#cooking-hud.collapsed #cooking-hud-wayfinding {
+  display: none;
+}
+
+#cooking-hud.collapsed #cooking-hud-list {
+  max-height: 0;
+  margin-top: 0;
+  opacity: 0;
+}
+
+#cooking-hud.collapsed #cooking-hud-list li:not(.current) {
+  display: none;
+}
+
+/* TOP CENTRE: Clear — only slim temporary toast pills */
+#toast {
+  top: 18px;
+  left: 50%;
+  padding: 8px 18px;
+  font-size: 12.5px;
+  max-width: min(440px, 60vw);
+  text-align: center;
+}
+
+/* BOTTOM CENTRE: Contextual hint / interaction pill (90px from bottom, slightly slimmer) */
+#prompt {
+  bottom: 90px;
+  padding: 8px 18px;
+  font-size: 13px;
+  border-radius: 999px;
+  background: var(--hud-glass-bg);
+  backdrop-filter: blur(var(--hud-blur));
+  border: 1px solid var(--hud-gold-border);
+}
+
+/* BOTTOM RIGHT: Small keybind hint strip (fades to 40% after 10s) */
+#kitchen-keybind-strip {
+  position: absolute;
+  z-index: 4;
+  bottom: var(--hud-margin);
+  right: var(--hud-margin);
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 216, 150, 0.35);
+  background: var(--hud-glass-bg);
+  backdrop-filter: blur(var(--hud-blur));
+  color: #f2e4c2;
+  font-size: 11.5px;
+  letter-spacing: 0.03em;
+  pointer-events: none;
+  display: none;
+  opacity: 0.92;
+  transition: opacity 0.8s ease;
+}
+
+#kitchen-keybind-strip.visible {
+  display: block;
+}
+
+#kitchen-keybind-strip.dimmed {
+  opacity: 0.4;
+}
+
+/* BOTTOM LEFT: Radar stays bottom-left; Validator docked above radar (HIDDEN by default) */
+#radar {
+  bottom: var(--hud-margin);
+  left: var(--hud-margin);
+}
+
+#validator-overlay {
+  display: none;
+  position: absolute;
+  z-index: 12;
+  top: auto;
+  bottom: 196px;
+  left: var(--hud-margin);
+  width: 330px;
+  max-width: calc(100vw - 40px);
+  max-height: 40vh;
+  overflow-y: auto;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.42;
+  white-space: pre-wrap;
+  pointer-events: auto;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+
+#validator-overlay.visible {
+  display: block;
+}
+
+#validator-overlay.collapsed {
+  max-height: 36px;
+  overflow: hidden;
+}
+
+.validator-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.validator-toggle-btn {
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(0, 0, 0, 0.35);
+  color: inherit;
+  font-size: 10.5px;
+  cursor: pointer;
+}
+
+/* Kitchen Dev button top-right with safe margin */
+#kitchen-dev-toggle {
+  top: 16px;
+  right: var(--hud-margin);
+}
+
+/* Responsive: below 1280px scale panels to 85% */
+@media (max-width: 1280px) {
+  #objective {
+    transform: scale(0.85);
+    transform-origin: top left;
+  }
+  #cooking-hud {
+    transform: scale(0.85);
+    transform-origin: top right;
+  }
+}
+
+/* Responsive: below 900px stack Objective & Checklist in top-left */
+@media (max-width: 900px) {
+  #cooking-hud {
+    top: 148px;
+    left: var(--hud-margin);
+    right: auto;
+    transform-origin: top left;
+  }
+}

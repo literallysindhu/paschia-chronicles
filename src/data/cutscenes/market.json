@@ -1,0 +1,205 @@
+{
+  "id": "market-kindness",
+  "goldenText": "Christmas is about giving",
+  "toastText": "Received: Hot chocolate ingredients.",
+  "lines": {
+    "arthur_plea": {
+      "speaker": "Arthur",
+      "text": "hello.. I just got back home from the city,, with no wages nor a role. is there any stale bread?"
+    },
+    "shop_offer": {
+      "speaker": "Shopkeeper",
+      "text": "Oh my, yes dear. Take this hot loaf of bread and soup."
+    },
+    "arthur_hesitate": {
+      "speaker": "Arthur",
+      "text": "Oh, I couldn't... I haven't a single coin."
+    },
+    "shop_insist": {
+      "speaker": "Shopkeeper",
+      "text": "Nonsense. Nobody walks away from my stall hungry, not on a night like this."
+    },
+    "arthur_thanks": {
+      "speaker": "Arthur",
+      "text": "Thank you... truly. You have no idea what this means."
+    },
+    "grinch_thought": {
+      "speaker": "Grinch",
+      "text": "(Why does that feel so... strange?)",
+      "thought": true
+    },
+    "shop_grinch": {
+      "speaker": "Shopkeeper",
+      "text": "And what can I get for you, dear? ... Here, for Elfie's cocoa. Mind the cold."
+    }
+  },
+  "shots": [
+    { "id": "over-shoulder", "position": [4.55, 1.62, 54.35], "lookAt": [7.0, 1.24, 57.85], "fov": 54 },
+    { "id": "arthur-push", "position": [5.25, 1.48, 55.35], "lookAt": [6.3, 1.34, 57.32], "fov": 44 },
+    { "id": "shop-closeup", "position": [6.55, 1.56, 55.85], "lookAt": [7.92, 1.5, 58.65], "fov": 42 },
+    { "id": "handoff-counter", "position": [5.9, 1.46, 55.15], "lookAt": [6.95, 1.18, 57.75], "fov": 45 },
+    { "id": "suitcase-pickup", "position": [5.05, 1.42, 54.9], "lookAt": [6.15, 1.02, 57.3], "fov": 48 },
+    { "id": "grinch-pov", "position": [5.95, 1.6, 54.9], "lookAt": [6.3, 1.32, 57.32], "fov": 50 },
+    { "id": "grinch-watch-leave", "position": [5.85, 1.62, 54.85], "lookAt": [2.2, 1.22, 53.5], "fov": 50 },
+    { "id": "back-at-stall", "position": [6.9, 1.56, 55.65], "lookAt": [7.82, 1.4, 58.35], "fov": 52 }
+  ],
+  "steps": [
+    { "type": "music", "action": "duck", "level": 0.32, "duration": 0.7 },
+    { "type": "expression", "npc": "arthur", "state": "sad", "fade": 0.1 },
+    { "type": "expression", "npc": "shopkeeper", "state": "warm-smile", "fade": 0.1 },
+    {
+      "type": "cameraMove",
+      "position": [4.55, 1.62, 54.35],
+      "lookAt": [7.0, 1.24, 57.85],
+      "fov": 54,
+      "duration": 0.9,
+      "easing": "inOutCubic"
+    },
+
+    { "type": "gesture", "npc": "arthur", "name": "lean-forward" },
+    {
+      "type": "cameraMove",
+      "position": [5.25, 1.48, 55.35],
+      "lookAt": [6.3, 1.34, 57.32],
+      "fov": 44,
+      "duration": 1.45,
+      "easing": "inOutCubic",
+      "async": true
+    },
+    { "type": "dialogue", "lineId": "arthur_plea" },
+
+    {
+      "type": "cameraMove",
+      "position": [6.55, 1.56, 55.85],
+      "lookAt": [7.92, 1.5, 58.65],
+      "fov": 42,
+      "duration": 0.55,
+      "easing": "inOutCubic"
+    },
+    { "type": "expression", "npc": "shopkeeper", "state": "concerned", "fade": 0.25 },
+    { "type": "wait", "duration": 0.55 },
+    { "type": "expression", "npc": "shopkeeper", "state": "gentle", "fade": 0.28 },
+    { "type": "wait", "duration": 0.35 },
+
+    { "type": "expression", "npc": "shopkeeper", "state": "warm-smile", "fade": 0.25 },
+    { "type": "gesture", "npc": "shopkeeper", "name": "nod" },
+    { "type": "dialogue", "lineId": "shop_offer" },
+
+    { "type": "expression", "npc": "arthur", "state": "hopeful", "fade": 0.25 },
+    { "type": "gesture", "npc": "arthur", "name": "shrug" },
+    {
+      "type": "cameraMove",
+      "position": [5.3, 1.48, 55.4],
+      "lookAt": [6.3, 1.34, 57.32],
+      "fov": 45,
+      "duration": 0.5,
+      "easing": "inOutCubic"
+    },
+    { "type": "dialogue", "lineId": "arthur_hesitate" },
+
+    {
+      "type": "cameraMove",
+      "position": [6.55, 1.56, 55.85],
+      "lookAt": [7.92, 1.5, 58.65],
+      "fov": 44,
+      "duration": 0.45,
+      "easing": "inOutCubic"
+    },
+    { "type": "gesture", "npc": "shopkeeper", "name": "wave" },
+    { "type": "dialogue", "lineId": "shop_insist" },
+
+    {
+      "type": "cameraMove",
+      "position": [5.9, 1.46, 55.15],
+      "lookAt": [6.95, 1.18, 57.75],
+      "fov": 45,
+      "duration": 0.65,
+      "easing": "inOutCubic"
+    },
+    { "type": "music", "action": "swell", "duration": 2.4 },
+    { "type": "sfx", "name": "ladle" },
+    { "type": "spawnProp", "prop": "soupBowl", "position": [7.42, 1.13, 57.88] },
+    { "type": "wait", "duration": 0.42 },
+    { "type": "sfx", "name": "clothRustle" },
+    { "type": "spawnProp", "prop": "breadLoaf", "position": [7.08, 1.15, 57.95] },
+    { "type": "wait", "duration": 0.38 },
+    { "type": "sfx", "name": "bowlClink" },
+    { "type": "spawnProp", "prop": "foodBasket", "position": [7.22, 1.4, 57.86] },
+    { "type": "detachProp", "prop": "soupBowl" },
+    { "type": "detachProp", "prop": "breadLoaf" },
+    { "type": "wait", "duration": 0.32 },
+    { "type": "sfx", "name": "handoffChime" },
+    { "type": "attachProp", "prop": "foodBasket", "npc": "arthur", "slot": "left", "duration": 0.62 },
+    { "type": "gesture", "npc": "arthur", "name": "hand-to-chest" },
+    { "type": "expression", "npc": "arthur", "state": "teary", "fade": 0.35 },
+    { "type": "wait", "duration": 0.75 },
+    { "type": "gesture", "npc": "arthur", "name": "bow" },
+    { "type": "expression", "npc": "arthur", "state": "grateful", "fade": 0.35 },
+    { "type": "wait", "duration": 0.75 },
+    { "type": "expression", "npc": "arthur", "state": "happy", "fade": 0.4 },
+    { "type": "expression", "npc": "shopkeeper", "state": "delighted", "fade": 0.3 },
+    { "type": "wait", "duration": 0.55 },
+
+    { "type": "dialogue", "lineId": "arthur_thanks" },
+    {
+      "type": "cameraMove",
+      "position": [5.05, 1.42, 54.9],
+      "lookAt": [6.15, 1.02, 57.3],
+      "fov": 48,
+      "duration": 0.48,
+      "easing": "inOutCubic"
+    },
+    { "type": "gesture", "npc": "arthur", "name": "nod" },
+    { "type": "attachProp", "prop": "suitcase", "npc": "arthur", "slot": "right", "duration": 0.48 },
+    { "type": "gesture", "npc": "arthur", "name": "hop-of-joy" },
+    { "type": "wait", "duration": 0.55 },
+
+    {
+      "type": "cameraMove",
+      "position": [5.95, 1.6, 54.9],
+      "lookAt": [6.3, 1.32, 57.32],
+      "fov": 50,
+      "duration": 0.75,
+      "easing": "inOutCubic"
+    },
+    { "type": "music", "action": "duck", "level": 0.14, "duration": 0.7 },
+    { "type": "vignette", "mode": "warm" },
+    { "type": "sfx", "name": "heartbeat" },
+    { "type": "wait", "duration": 0.65 },
+    { "type": "dialogue", "lineId": "grinch_thought" },
+
+    { "type": "npcWalk", "npc": "arthur", "pathId": "arthurHouse", "speed": 1.65, "background": true },
+    {
+      "type": "cameraMove",
+      "position": [5.85, 1.62, 54.85],
+      "lookAt": [2.2, 1.22, 53.5],
+      "fov": 50,
+      "duration": 2.1,
+      "easing": "inOutCubic"
+    },
+    { "type": "callback", "name": "slowArthurWalk" },
+
+    { "type": "music", "action": "goldenSwell", "duration": 2.5 },
+    { "type": "golden", "text": "Christmas is about giving", "duration": 2.5 },
+    { "type": "vignette", "mode": "none" },
+
+    {
+      "type": "cameraMove",
+      "position": [6.9, 1.56, 55.65],
+      "lookAt": [7.82, 1.4, 58.35],
+      "fov": 52,
+      "duration": 0.75,
+      "easing": "inOutCubic"
+    },
+    { "type": "music", "action": "restore", "duration": 0.8 },
+    { "type": "expression", "npc": "shopkeeper", "state": "warm-smile", "fade": 0.25 },
+    { "type": "spawnProp", "prop": "ingredientBundle", "position": [7.56, 1.08, 57.76] },
+    { "type": "gesture", "npc": "shopkeeper", "name": "lean-forward" },
+    { "type": "dialogue", "lineId": "shop_grinch" },
+    { "type": "detachProp", "prop": "ingredientBundle" },
+    { "type": "sfx", "name": "receivedChime" },
+    { "type": "callback", "name": "completeMarketFlags" },
+    { "type": "callback", "name": "resumeArthurWalk" },
+    { "type": "toast", "text": "Received: Hot chocolate ingredients.", "duration": 3.4 }
+  ]
+}

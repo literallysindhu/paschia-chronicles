@@ -1,0 +1,79 @@
+{
+  "sindhuGreet": [
+    { "speaker": "Elfie", "text": "Oh! A visitor! Come in, come in. You look frozen." },
+    { "speaker": "Grinch", "text": "Bah. Christmas.", "thought": true },
+    { "speaker": "Elfie", "text": "I'm making hot chocolate, but I'm out of ingredients. Could you fetch some from the market?" }
+  ],
+  "sindhuReminder": [
+    { "speaker": "Elfie", "text": "The market is straight up the main street—just ask the shopkeeper for hot chocolate ingredients." }
+  ],
+  "sindhuDeliver": [
+    { "speaker": "Elfie", "text": "Wonderful! Sit tight, this will only take a moment." }
+  ],
+  "marketCutscene": [
+    { "speaker": "Arthur", "text": "hello.. I just got back home from the city,, with no wages nor a role. is there any stale bread?" },
+    { "speaker": "Shopkeeper", "text": "Oh my, yes dear. Take this hot loaf of bread and soup." }
+  ],
+  "shopHandover": [
+    { "speaker": "Shopkeeper", "text": "And here are your hot chocolate ingredients. Hurry back to Elfie before they get cold!" }
+  ],
+  "townsfolk": {
+    "baker": "Fresh gingerbread and warm loaves all evening—nothing beats Paschia in December!",
+    "child1": "Watch out! We're building the biggest snowman on the whole street!",
+    "child2": "Did you see the giant Christmas tree in the market? The star shines all the way to our roof!",
+    "caroler": "Every lantern we hang makes the winter night feel a little kinder.",
+    "villager1": "The hot cocoa stall smells amazing tonight. Everyone gathers around the big tree.",
+    "villager2": "My arms are full of ribbons and pine wreaths, and I still want one more mug of cocoa!",
+    "elder": "Paschia doesn't have much, stranger, but at Christmas we make sure nobody goes cold."
+  },
+  "townsfolkCold": {
+    "baker": [
+      "My hearth went stone cold right in the middle of baking... the loaves won't even rise anymore.",
+      "Every lantern on Main Street flickered out all at once, starting from the lane up to Elfie's cottage.",
+      "Without that warm glow, even the scent of cinnamon feels like it vanished into thin air.",
+      "Do you think Elfie is alright up there? Nobody has seen her lamp since the sky went grey."
+    ],
+    "child1": [
+      "Hey... why did all the lights go out? The snow isn't fun anymore, it's just freezing.",
+      "Our snowman doesn't sparkle at all now. Even the bells stopped ringing.",
+      "Is Christmas really gone? I didn't even get to hang my second paper star...",
+      "Wait—who's that little orange fox following you? He's the only warm thing I've seen all night!"
+    ],
+    "child2": [
+      "The giant tree in the market went dark in one blink... it scared me a little.",
+      "I kept looking toward Elfie's roof hoping her round attic window would glow again, but it's empty.",
+      "My mittens are freezing through. Everyone went quiet as soon as the star disappeared.",
+      "If someone finds the light again... do you think our wishes will still come true?"
+    ],
+    "caroler": [
+      "We were halfway through a carol when the string lights died overhead. Nobody could finish the verse.",
+      "It feels like the whole heart of Paschia just stopped beating for a second.",
+      "I walked past the cottage lane earlier—the golden sparkle over the eaves is completely gone.",
+      "I'm still holding my songbook, just in case. Maybe we'll have a reason to sing again."
+    ],
+    "villager1": [
+      "I tried relighting the braziers in the square, stranger, but the embers just die back to grey ash.",
+      "First the cottage aura went dark, then every streetlamp down Main Street snuffed out one by one.",
+      "Paschia's had hard winters before, sure, but I've never felt a cold this hollow.",
+      "If Elfie's star really was taken, this whole town's going to stay frozen until someone makes it right."
+    ],
+    "villager2": [
+      "All the market stalls shut down early—the ribbons and wreaths look like faded paper in this light.",
+      "People worked all season just to make one warm week for the kids, and now it's all grey.",
+      "Even the hot cocoa stall stopped steaming. Everything feels heavy and still.",
+      "That little fox with you has a spark on his collar... hang onto whatever warmth you've got left."
+    ],
+    "elder": [
+      "I remember Paschia before Elfie hung her star... quiet, grey, everyone keeping their heads down.",
+      "Whatever swept through town came straight down from Elfie's hill. Even the snow slowed down.",
+      "Don't look so guilty—or maybe you should. Funny thing about kindness, though: it never truly dies out.",
+      "Listen to that little fox beside you, stranger. Sometimes a small spark is how winter turns back around."
+    ],
+    "shopkeeper": [
+      "Oh dear... my soup pot went lukewarm right after you left, and every lamp in the square died.",
+      "Poor Arthur just got home to his cabin, and then his window went dark along with the rest of town.",
+      "I've never seen Paschia lose its glow like this. Something awful happened up at Elfie's cottage.",
+      "Oh—what a precious little fox you've got there! He's glowing like a tiny piece of the old star."
+    ]
+  }
+}

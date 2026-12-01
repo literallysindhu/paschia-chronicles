@@ -1,0 +1,354 @@
+{
+  "questId": "rashia-soup",
+  "questTitle": "A Bowl for Rashia",
+  "woodName": "Pinewhistle Wood",
+  "soupVendorNpcId": "shopkeeper",
+  "rashiaWishId": "rashia",
+  "rashiaWishRelightIntensity": 0.22,
+  "colourWaveTargetWarmth": 0.3,
+  "colourWaveDurationSec": 3.0,
+  "objectives": {
+    "findHouse": "Find Rashia's house",
+    "tellShopkeeper": "Tell the shopkeeper about Rashia",
+    "gatherIngredients": "Gather the ingredients for Rashia's soup"
+  },
+  "rashiaIntroCutscene": {
+    "id": "rashia-bedside-intro",
+    "lines": {
+      "rashia_whisper": {
+        "speaker": "Rashia",
+        "text": "...I wish I had a little soup..."
+      },
+      "grinch_observe": {
+        "speaker": "Grinch",
+        "text": "(A child. Alone. With nothing but a glass of water.)",
+        "thought": true
+      }
+    },
+    "steps": [
+      { "type": "expression", "npc": "rashia", "state": "coughing", "fade": 0.2 },
+      { "type": "sfx", "name": "rashiaCough" },
+      {
+        "type": "cameraMove",
+        "position": [84.6, 1.38, 22.15],
+        "lookAt": [86.88, 0.96, 23.25],
+        "fov": 50,
+        "duration": 1.25,
+        "easing": "inOutCubic"
+      },
+      { "type": "expression", "npc": "rashia", "state": "longing", "fade": 0.3 },
+      { "type": "dialogue", "lineId": "rashia_whisper" },
+      {
+        "type": "cameraMove",
+        "position": [85.15, 1.24, 21.85],
+        "lookAt": [86.42, 0.74, 21.88],
+        "fov": 44,
+        "duration": 1.15,
+        "easing": "inOutCubic"
+      },
+      { "type": "dialogue", "lineId": "grinch_observe" }
+    ]
+  },
+  "rashiaTalkLines": [
+    {
+      "speaker": "Rashia",
+      "expression": "weak",
+      "text": "Oh... hello. Sorry, I can't get up to say hello properly."
+    },
+    {
+      "speaker": "Grinch",
+      "thought": true,
+      "text": "...Who is looking after you?"
+    },
+    {
+      "speaker": "Rashia",
+      "expression": "coughing",
+      "cough": true,
+      "text": "Just me, today. It's all right."
+    },
+    {
+      "speaker": "Rashia",
+      "expression": "small-smile",
+      "text": "If you're going out... could you tell someone I'd love some soup? Just a little."
+    }
+  ],
+  "rashiaRepeatLines": [
+    "Did you find someone who can make a little soup...? It's all right if you're busy.",
+    "Thank you for checking on me... I'll just rest right here.",
+    "The water helps a little... warm soup sounds so nice."
+  ],
+  "warning": {
+    "checkpointName": "checkpoint: soup-conversation",
+    "title": "A Word of Warning",
+    "body": "Everyone in Paschia is kind, and they do not know who you really are. Speak with bitterness or unkindness, and they will see the Grinch. If that happens, your story ends here. Choose your words with care.",
+    "buttonText": "I understand"
+  },
+  "conversation": {
+    "opening": {
+      "speaker": "Shopkeeper",
+      "expression": "drained",
+      "line": "Oh... it's you again. The market feels so grey lately. What brings you here, dear?"
+    },
+    "beats": [
+      {
+        "id": "who",
+        "speaker": "Shopkeeper",
+        "expression": "listening",
+        "line": "Oh... it's you again. The market feels so grey lately. What brings you here, dear?",
+        "vagueResponse": {
+          "speaker": "Shopkeeper",
+          "expression": "concerned",
+          "line": "Sick? Who, dear? Tell me properly."
+        },
+        "options": [
+          {
+            "text": "There's a little girl named Rashia, very sick in her bed. I found her alone.",
+            "tone": "kind",
+            "next": "condition"
+          },
+          {
+            "text": "Um... somebody's sick. I think.",
+            "tone": "vague",
+            "next": "who"
+          },
+          {
+            "text": "Some noisy brat is coughing up a lung. I'm sick of hearing it.",
+            "tone": "bitter",
+            "next": "exposure"
+          }
+        ]
+      },
+      {
+        "id": "condition",
+        "speaker": "Shopkeeper",
+        "expression": "concerned",
+        "line": "Rashia? Oh, little Rashia! What is wrong with her?",
+        "vagueResponse": {
+          "speaker": "Shopkeeper",
+          "expression": "concerned",
+          "line": "Not well how, dear? Is anyone looking after her?"
+        },
+        "options": [
+          {
+            "text": "She's weak and coughing, and all she has beside her is a glass of water.",
+            "tone": "kind",
+            "next": "request"
+          },
+          {
+            "text": "She's... not well. That's all I know.",
+            "tone": "vague",
+            "next": "condition"
+          },
+          {
+            "text": "She's sick. Kids get sick. Why should I care?",
+            "tone": "bitter",
+            "next": "exposure"
+          }
+        ]
+      },
+      {
+        "id": "request",
+        "speaker": "Shopkeeper",
+        "expression": "warm-smile",
+        "line": "Oh, that poor child. What does she need?",
+        "vagueResponse": {
+          "speaker": "Shopkeeper",
+          "expression": "concerned",
+          "line": "Something to eat? Did she ask for anything in particular, dear?"
+        },
+        "options": [
+          {
+            "text": "She whispered that she wishes she had some warm soup. Could you help?",
+            "tone": "kind",
+            "next": "success"
+          },
+          {
+            "text": "She wanted... something. Food, maybe.",
+            "tone": "vague",
+            "next": "request"
+          },
+          {
+            "text": "Soup, obviously. Hurry up and make it, or what is this stall even for?",
+            "tone": "bitter",
+            "next": "exposure"
+          }
+        ]
+      }
+    ]
+  },
+  "exposure": {
+    "shopkeeperLine": "Paschia welcomes everyone... but not unkindness. I know that scowl. You are the Grinch.",
+    "gameOverTitle": "Paschia saw who you really are.",
+    "tryAgainLabel": "Try Again",
+    "mainMenuLabel": "Main Menu"
+  },
+  "successCutscene": {
+    "id": "rashia-soup-success",
+    "toastText": "Received: Recipe Book",
+    "lines": {
+      "shop_moved": {
+        "speaker": "Shopkeeper",
+        "text": "Poor Rashia... Thank you for telling me, dear."
+      },
+      "shop_drained": {
+        "speaker": "Shopkeeper",
+        "text": "But I am afraid I am too stripped of joy to make soup right now. Joy is the essence of this flavour, and I have none left to give."
+      },
+      "grinch_thought": {
+        "speaker": "Grinch",
+        "text": "(...nothing but water.)",
+        "thought": true
+      },
+      "grinch_offer": {
+        "speaker": "Grinch",
+        "text": "I'll make the soup myself."
+      },
+      "shop_surprised": {
+        "speaker": "Shopkeeper",
+        "text": "You... would? Oh, dear. Then wait."
+      },
+      "grinch_colour_notice_1": {
+        "speaker": "Grinch",
+        "text": "Huh. The town regained some colour.",
+        "thought": true
+      },
+      "grinch_colour_notice_2": {
+        "speaker": "Grinch",
+        "text": "(Only a little. But it is there.)",
+        "thought": true
+      },
+      "shop_book": {
+        "speaker": "Shopkeeper",
+        "text": "Here is my old winter soup book. Everything you need grows in Pinewhistle Wood, just past the market. The path is wide and friendly, dear. You cannot miss it."
+      }
+    },
+    "steps": [
+      {
+        "type": "cameraMove",
+        "position": [6.55, 1.56, 55.8],
+        "lookAt": [7.92, 1.48, 58.65],
+        "fov": 44,
+        "duration": 0.65,
+        "easing": "inOutCubic"
+      },
+      { "type": "expression", "npc": "shopkeeper", "state": "moved", "fade": 0.25 },
+      { "type": "gesture", "npc": "shopkeeper", "name": "nod" },
+      { "type": "dialogue", "lineId": "shop_moved" },
+      { "type": "expression", "npc": "shopkeeper", "state": "drained", "fade": 0.3 },
+      { "type": "gesture", "npc": "shopkeeper", "name": "shrug" },
+      {
+        "type": "cameraMove",
+        "position": [5.6, 1.62, 55.2],
+        "lookAt": [7.4, 1.38, 58.65],
+        "fov": 52,
+        "duration": 0.9,
+        "easing": "inOutCubic",
+        "async": true
+      },
+      { "type": "dialogue", "lineId": "shop_drained" },
+      { "type": "callback", "name": "rashiaPortraitFlash" },
+      { "type": "wait", "duration": 2.0 },
+      { "type": "dialogue", "lineId": "grinch_thought" },
+      {
+        "type": "cameraMove",
+        "position": [6.75, 1.54, 55.9],
+        "lookAt": [7.92, 1.46, 58.65],
+        "fov": 43,
+        "duration": 0.65,
+        "easing": "inOutCubic"
+      },
+      { "type": "dialogue", "lineId": "grinch_offer" },
+      { "type": "expression", "npc": "shopkeeper", "state": "surprised", "fade": 0.22 },
+      { "type": "wait", "duration": 0.55 },
+      { "type": "expression", "npc": "shopkeeper", "state": "moved", "fade": 0.28 },
+      { "type": "gesture", "npc": "shopkeeper", "name": "hand-to-chest" },
+      { "type": "dialogue", "lineId": "shop_surprised" },
+      { "type": "callback", "name": "triggerColourWave" },
+      {
+        "type": "cameraMove",
+        "position": [5.2, 1.85, 54.4],
+        "lookAt": [7.6, 1.5, 58.6],
+        "fov": 56,
+        "duration": 3.0,
+        "easing": "inOutCubic"
+      },
+      { "type": "vignette", "mode": "warm" },
+      { "type": "music", "action": "swell", "duration": 3.2 },
+      {
+        "type": "cameraMove",
+        "position": [3.2, 2.55, 51.2],
+        "lookAt": [1.8, 2.2, 61.5],
+        "fov": 64,
+        "duration": 2.25,
+        "easing": "inOutCubic"
+      },
+      { "type": "wait", "duration": 0.75 },
+      { "type": "dialogue", "lineId": "grinch_colour_notice_1" },
+      { "type": "dialogue", "lineId": "grinch_colour_notice_2" },
+      { "type": "vignette", "mode": "none" },
+      {
+        "type": "cameraMove",
+        "position": [6.85, 1.48, 55.7],
+        "lookAt": [7.7, 1.25, 58.15],
+        "fov": 46,
+        "duration": 0.95,
+        "easing": "inOutCubic"
+      },
+      { "type": "expression", "npc": "shopkeeper", "state": "warm-smile", "fade": 0.25 },
+      { "type": "sfx", "name": "clothRustle" },
+      { "type": "spawnProp", "prop": "recipeBook", "position": [7.54, 1.12, 57.76] },
+      { "type": "gesture", "npc": "shopkeeper", "name": "lean-forward" },
+      { "type": "dialogue", "lineId": "shop_book" },
+      { "type": "callback", "name": "slideRecipeBookToGrinch" },
+      { "type": "wait", "duration": 0.65 },
+      { "type": "detachProp", "prop": "recipeBook" },
+      { "type": "sfx", "name": "receivedChime" },
+      { "type": "callback", "name": "completeSoupQuestIntro" },
+      { "type": "toast", "text": "Received: Recipe Book", "duration": 3.6 }
+    ]
+  },
+  "recipeBook": {
+    "itemId": "recipe-book",
+    "itemName": "Recipe Book",
+    "itemIcon": "📖",
+    "itemDescription": "A worn, flour-stained recipe book from Paschia's winter market.",
+    "page1Title": "Rashia's Winter Soup",
+    "ingredients": [
+      {
+        "id": "thyme",
+        "flagKey": "hasThyme",
+        "label": "Winter Thyme",
+        "note": "Herb Meadow, just past Birch Lane"
+      },
+      {
+        "id": "carrots",
+        "flagKey": "hasCarrots",
+        "label": "Golden Carrots",
+        "note": "The Old Garden, by the friendly scarecrow"
+      },
+      {
+        "id": "leeks",
+        "flagKey": "hasLeeks",
+        "label": "Frost Leeks",
+        "note": "Frozen Pond, along the reedy water edge"
+      },
+      {
+        "id": "potatoes",
+        "flagKey": "hasPotatoes",
+        "label": "Winter Potatoes",
+        "note": "Root Grove, in soft soil under the leaning stone"
+      },
+      {
+        "id": "mushrooms",
+        "flagKey": "hasMushrooms",
+        "label": "Hearthcap Mushrooms",
+        "note": "Hearthcap Log Grove, glowing on mossy logs"
+      }
+    ],
+    "brothNote": "Warm broth will be simmered in the cooking step (coming next).",
+    "lockedStepsHint": "You will learn this as you gather.",
+    "page2Title": "A Note Inside the Cover",
+    "page2Quote": "Cook it with kindness, and it will taste of joy.",
+    "page2Signature": "The Market Shopkeeper"
+  }
+}

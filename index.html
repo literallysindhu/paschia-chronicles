@@ -1,0 +1,482 @@
+<head>
+    <meta name="theme-color" content="#111a31">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap">
+    <link rel="stylesheet" href="/src/style.css">
+    <link rel="stylesheet" href="/src/hud.css">
+    <title>A Christmas Story</title>
+</head>
+
+<body>
+    <div id="app"><canvas id="game"></canvas>
+        <div id="kitchen-vignette"></div>
+        <div id="warm-vignette"></div>
+        <div id="red-vignette"></div>
+        <div id="memory-grade-overlay"></div>
+        <div id="joy-realization-overlay" aria-live="polite">
+            <p id="joy-realization-text">JOY IS THE SECRET TO THIS SOUP.</p>
+        </div>
+        <div id="eyelid-top"></div>
+        <div id="eyelid-bottom"></div>
+        <div id="memory-caption"></div>
+        <div id="rashia-flash"><img id="rashia-flash-img" alt="Memory flash">
+            <p id="rashia-flash-caption"></p>
+        </div>
+        <div id="bark-subtitle"></div>
+        <div id="letterbox-top"></div>
+        <div id="letterbox-bottom"></div>
+        <div id="skip-hint"><span>Hold E to skip</span>
+            <div class="skip-bar">
+                <div id="skip-fill"></div>
+            </div>
+        </div>
+        <div id="toast"></div>
+        <div id="quest-banner"><small>NEW QUEST</small><strong id="quest-banner-title"></strong></div>
+        <div id="crosshair">+</div>
+        <div id="gather-ring"><svg viewBox="0 0 48 48">
+                <circle class="gather-bg" cx="24" cy="24" r="20" />
+                <circle id="gather-ring-fill" cx="24" cy="24" r="20" />
+            </svg></div>
+        <div id="prompt"></div>
+        <div id="controls-hint">WASD Move &middot; Hold Shift to Sprint &middot; Space Jump &middot; Mouse Look &middot; E Interact &middot; B Book &middot; M Map &middot; P Saves</div>
+        <div id="tree-hint"></div>
+        <div id="objective">
+            <div class="objective-header">
+                <span class="objective-star" aria-hidden="true">&#10022;</span>
+                <small id="objective-label">CURRENT QUEST</small>
+            </div>
+            <div class="objective-row">
+                <span id="objective-text"></span>
+                <span id="objective-count" aria-live="polite"></span>
+            </div>
+            <div id="objective-progress-wrap">
+                <div id="objective-progress-fill"></div>
+            </div>
+            <div id="quest-tracker" hidden></div><em id="objective-hint"></em>
+        </div>
+        <aside id="cooking-hud" class="collapsed" aria-label="Cooking steps">
+            <div class="cooking-hud-header" id="cooking-hud-toggle">
+                <span class="cooking-hud-title"><span class="objective-star" aria-hidden="true">&#10022;</span><small>A BOWL FOR RASHIA</small></span>
+                <span class="cooking-hud-badge"><span id="cooking-hud-count">1/9</span><span id="cooking-hud-caret">&#9662;</span></span>
+            </div>
+            <p id="cooking-hud-wayfinding"></p>
+            <ol id="cooking-hud-list"></ol>
+        </aside>
+        <div id="kitchen-keybind-strip">Hold Tab to look around &middot; B Recipe Book</div>
+        <div id="look-around-layer"></div>
+        <div id="waypoint"><i></i><span></span></div><canvas id="radar" aria-label="Radar"></canvas><canvas id="map"
+            aria-label="Town map"></canvas>
+        <div id="dialogue"><strong class="speaker"></strong>
+            <p></p><small>E or click to continue</small>
+        </div>
+        <div id="choice-box"><strong class="choice-speaker"></strong>
+            <p class="choice-line"></p>
+            <div class="choice-options"></div><small class="choice-hint">Press 1&ndash;3 or click an option</small>
+        </div>
+        <div id="fade"></div>
+        <div id="golden">Christmas is about giving</div>
+        <div id="warning-modal">
+            <div class="warning-card"><small class="warning-eyebrow">PASCHIA CHRONICLE</small>
+                <h2 id="warning-title"></h2>
+                <p id="warning-body"></p><button id="warning-accept-btn" class="warning-btn"></button>
+            </div>
+        </div>
+        <div id="exposure-overlay">
+            <div class="exposure-content">
+                <h2 id="exposure-title"></h2>
+                <div class="exposure-actions"><button id="exposure-try-again" class="primary"></button><button
+                        id="exposure-main-menu"></button></div>
+            </div>
+        </div>
+        <div id="recipe-book-modal">
+            <div class="recipe-book-shell">
+                <div class="recipe-spread">
+                    <div class="recipe-page recipe-page-left"><small class="recipe-eyebrow">PAGE I &middot;
+                            RECIPE</small>
+                        <h2 id="recipe-title"></h2>
+                        <ul id="recipe-ingredients"></ul>
+                        <div class="recipe-steps-wrap">
+                            <p id="recipe-steps-note"></p>
+                            <ol id="recipe-steps"></ol>
+                        </div>
+                    </div>
+                    <div class="recipe-page recipe-page-right"><small class="recipe-eyebrow">PAGE II &middot; KEEPSAKE
+                            NOTE</small>
+                        <h3 id="recipe-note-heading"></h3>
+                        <blockquote id="recipe-note-quote"></blockquote>
+                        <p id="recipe-note-sign"></p>
+                    </div>
+                </div>
+                <div class="recipe-footer"><button id="recipe-flip-btn" type="button">Turn to Page 2 (Note)
+                        &rarr;</button><button id="recipe-close-btn" type="button">Close (B / Esc)</button></div>
+            </div>
+        </div>
+        <div id="chapter-transition-overlay" aria-hidden="true">
+            <canvas id="chapter-frost-canvas"></canvas>
+            <div id="chapter-frost-vignette"></div>
+            <div id="chapter-title-stage" data-chapter="1">
+                <p id="chapter-roman"></p>
+                <h2 id="chapter-title"></h2>
+                <div class="chapter-divider" aria-hidden="true"><span></span><i>&#10022;</i><span></span></div>
+                <p id="chapter-subtitle"></p>
+            </div>
+        </div>
+        <div id="save-modal">
+            <div class="save-panel">
+                <header>
+                    <div><small>PASCHIA ARCHIVE</small>
+                        <h3>Save Directory</h3>
+                    </div><button id="save-close-btn" aria-label="Close">&times;</button>
+                </header>
+                <div class="save-form"><input id="save-name-input" type="text" placeholder="Save file name"
+                        value=""><button id="save-current-btn" class="primary">Save Here</button></div>
+                <div class="save-quick-row"><button id="save-open-recipe-btn" hidden>&#128214; Recipe Book
+                        (B)</button><button id="save-import-btn">Import JSON</button><input id="save-import-input"
+                        type="file" accept=".json,application/json" hidden></div>
+                <p id="save-status"></p>
+                <div id="save-list"></div>
+            </div>
+        </div>
+        <div id="letter-intro-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="letter-intro-title">
+            <div class="letter-popup-card" data-mode="intro">
+                <div class="letter-corner tl" aria-hidden="true">&#10022;</div>
+                <div class="letter-corner tr" aria-hidden="true">&#10022;</div>
+                <div class="letter-corner bl" aria-hidden="true">&#10022;</div>
+                <div class="letter-corner br" aria-hidden="true">&#10022;</div>
+                <div class="letter-sparkles" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+
+                <div class="letter-intro-view">
+                    <div class="letter-envelope-stage" id="letter-envelope-stage" aria-hidden="true">
+                        <svg class="letter-envelope-svg" viewBox="0 0 180 132" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="envBodyGrad" x1="16" y1="24" x2="164" y2="122" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#fbf3e1" />
+                                    <stop offset="100%" stop-color="#e5cfa4" />
+                                </linearGradient>
+                                <linearGradient id="envFlapGrad" x1="90" y1="22" x2="90" y2="86" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#f4e6c7" />
+                                    <stop offset="100%" stop-color="#dec390" />
+                                </linearGradient>
+                                <radialGradient id="waxGrad" cx="45%" cy="38%" r="60%">
+                                    <stop offset="0%" stop-color="#c93640" />
+                                    <stop offset="70%" stop-color="#8f1822" />
+                                    <stop offset="100%" stop-color="#5e0d14" />
+                                </radialGradient>
+                            </defs>
+                            <ellipse cx="90" cy="122" rx="68" ry="7" fill="rgba(42,24,10,0.16)" />
+                            <rect class="env-letter-slip" x="28" y="34" width="124" height="74" rx="5" fill="#fffaf0" stroke="#d9bc86" stroke-width="1.2" />
+                            <rect x="16" y="30" width="148" height="88" rx="10" fill="url(#envBodyGrad)" stroke="#c7a05e" stroke-width="1.6" />
+                            <path d="M18 116 L72 72 M162 116 L108 72" stroke="#cca86b" stroke-width="1.2" opacity="0.65" />
+                            <path class="env-top-flap" d="M17 34 L90 84 L163 34 Z" fill="url(#envFlapGrad)" stroke="#c7a05e" stroke-width="1.5" stroke-linejoin="round" />
+                            <g class="env-wax-seal">
+                                <circle cx="90" cy="78" r="15" fill="url(#waxGrad)" stroke="#e4b769" stroke-width="1.2" />
+                                <circle cx="90" cy="78" r="11" fill="none" stroke="rgba(255,226,174,0.45)" stroke-width="0.9" />
+                                <path d="M90 70.5 L92.1 75.4 L97.4 75.8 L93.3 79.2 L94.6 84.4 L90 81.6 L85.4 84.4 L86.7 79.2 L82.6 75.8 L87.9 75.4 Z" fill="#f7dca0" />
+                            </g>
+                        </svg>
+                    </div>
+
+                    <h2 id="letter-intro-title" class="letter-intro-heading">A LETTER FOR YOU</h2>
+                    <p class="letter-intro-subtitle">Someone has left you a message...</p>
+                    <div class="letter-ornament-rule" aria-hidden="true"><span></span><i>&#10052;</i><span></span></div>
+                    <p class="letter-intro-prompt">&ldquo;There&rsquo;s something waiting to be read.&rdquo;</p>
+
+                    <button id="letter-read-btn" type="button" class="letter-primary-btn">
+                        <span class="letter-btn-icon" aria-hidden="true">&#9993;</span>
+                        <span>READ LETTER</span>
+                    </button>
+                    <p class="letter-click-hint">Click to unfold</p>
+                </div>
+
+                <div class="letter-reading-view" aria-live="polite">
+                    <div class="letter-reading-header">
+                        <span class="letter-reading-eyebrow">&#10022; A WINTER MESSAGE &#10022;</span>
+                    </div>
+                    <div class="letter-parchment-sheet" id="letter-parchment-sheet">
+                        <div class="letter-parchment-body" id="letter-parchment-body"></div>
+                    </div>
+                    <div class="letter-reading-actions">
+                        <button id="letter-continue-btn" type="button" class="letter-primary-btn">CONTINUE</button>
+                        <button id="letter-close-btn" type="button" class="letter-primary-btn letter-close-btn" hidden>CLOSE LETTER</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="chapter-ending-screen" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="ending-main-heading">
+            <canvas id="ending-snow-canvas" aria-hidden="true"></canvas>
+            <div class="ending-ambient-glow" aria-hidden="true"></div>
+            <div class="ending-content">
+                <header class="ending-hero">
+                    <h1 id="ending-main-heading" class="ending-stage" data-stage="3">THANK YOU FOR PLAYING</h1>
+                    <p class="ending-closing-line ending-stage" data-stage="4">Every little act of kindness leaves a little warmth behind.</p>
+                </header>
+
+                <div class="ending-rule ending-stage" data-stage="5" aria-hidden="true"><span></span><i>&#10022;</i><span></span></div>
+
+                <section class="ending-teaser">
+                    <p class="ending-continues ending-stage" data-stage="5">THE STORY CONTINUES...</p>
+                    <div class="ending-release ending-stage" data-stage="6">
+                        <span class="ending-next-label">NEXT QUEST</span>
+                        <strong class="ending-next-date" id="ending-next-date">6 DECEMBER</strong>
+                    </div>
+                </section>
+
+                <section class="ending-social ending-stage" data-stage="7" aria-label="Creator links">
+                    <h2 class="ending-social-heading">DID YOU ENJOY YOUR JOURNEY?</h2>
+                    <p class="ending-social-sub">If you liked this little adventure, I&rsquo;d love to hear what you think.</p>
+                    <div class="ending-social-links">
+                        <a class="ending-social-link" href="https://www.instagram.com/literallysindhu/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @literallysindhu">
+                            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
+                                <circle cx="12" cy="12" r="4.2" />
+                                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                            </svg>
+                            <span>@literallysindhu</span>
+                        </a>
+                        <a class="ending-social-link" href="https://github.com/literallysindhu" target="_blank" rel="noopener noreferrer" aria-label="GitHub @literallysindhu">
+                            <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+                                <path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.34 9.34 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.22 10.22 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z" />
+                            </svg>
+                            <span>@literallysindhu</span>
+                        </a>
+                        <a class="ending-social-link" href="https://www.linkedin.com/in/sindhusree/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Sindhusree">
+                            <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+                                <path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+                            </svg>
+                            <span>Sindhusree</span>
+                        </a>
+                    </div>
+                </section>
+
+                <div class="ending-footer ending-stage" data-stage="8">
+                    <button id="ending-return-title-btn" type="button" class="ending-return-btn">RETURN TO TITLE</button>
+                </div>
+            </div>
+        </div>
+        <div id="enter-modal">
+            <div class="enter-card"><small class="phase-eyebrow">RASHIA'S HOUSE</small>
+                <h2>Enter?</h2>
+                <p class="phase-desc">A quiet winter chill hangs behind the blue shutters. Murph scratches gently at the
+                    doorframe and looks up at you.</p>
+                <div class="enter-actions"><button id="enter-yes-btn" class="primary">Yes, Enter</button><button
+                        id="enter-no-btn">Not Yet</button></div>
+            </div>
+        </div>
+        <main id="menu"><canvas id="title-canvas" aria-hidden="true"></canvas>
+            <div id="title-white-veil" aria-hidden="true"></div>
+            <button id="title-music-btn" type="button" aria-label="Toggle title music" title="Toggle music">
+                <svg class="music-icon-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 18V5l12-2v13" />
+                    <circle cx="6" cy="18" r="3" />
+                    <circle cx="18" cy="16" r="3" />
+                </svg>
+                <svg class="music-icon-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 18V5l12-2v13" />
+                    <circle cx="6" cy="18" r="3" />
+                    <circle cx="18" cy="16" r="3" />
+                    <line x1="2" y1="2" x2="22" y2="22" />
+                </svg>
+            </button>
+            <div class="title-shell">
+                <div class="title-crest" aria-hidden="true"><span class="crest-line"></span><span class="crest-star">&#10022;</span><span class="crest-line"></span></div>
+                <h1 class="title-heading">
+                    <span class="title-top">A CHRISTMAS</span>
+                    <span class="title-main">STORY</span>
+                </h1>
+                <div class="title-rule" aria-hidden="true"><span></span><i>&#10052;</i><span></span></div>
+                <p class="tagline">every wish begins somewhere.</p>
+                <nav class="menu-actions" aria-label="Main Menu">
+                    <button data-action="resume" id="menu-resume" type="button" hidden><span class="menu-star" aria-hidden="true">&#10022;</span><span class="menu-label">RESUME</span></button>
+                    <button data-action="exit-to-title" id="menu-exit" type="button" hidden><span class="menu-star" aria-hidden="true">&#10022;</span><span class="menu-label">EXIT</span></button>
+                    <button data-action="play" type="button"><span class="menu-star" aria-hidden="true">&#10022;</span><span class="menu-label">BEGIN</span></button>
+                    <button data-action="continue-p2" id="menu-continue-p2" type="button" hidden><span class="menu-star" aria-hidden="true">&#10022;</span><span class="menu-text-col"><span class="menu-label">CONTINUE</span><small class="menu-sub">Continue your journey</small></span></button>
+                    <button data-action="settings" type="button"><span class="menu-star" aria-hidden="true">&#10022;</span><span class="menu-label">SETTINGS</span></button>
+                    <button data-action="about" type="button"><span class="menu-star" aria-hidden="true">&#10022;</span><span class="menu-label">ABOUT</span></button>
+                    <button data-action="rewatch-credits" type="button"><span class="menu-star" aria-hidden="true">&#10022;</span><span class="menu-label">REWATCH OPENING CREDITS</span></button>
+                </nav>
+            </div>
+            <div id="title-settings-modal" class="storybook-modal" role="dialog" aria-modal="true" aria-labelledby="title-settings-title">
+                <div class="storybook-page">
+                    <div class="storybook-ornament" aria-hidden="true">&#10052; &#10022; &#10052;</div>
+                    <small class="storybook-eyebrow">PASCHIA CHRONICLE</small>
+                    <h2 id="title-settings-title">Settings</h2>
+                    <div class="settings-rows">
+                        <div class="settings-row">
+                            <label for="settings-master-volume">Master Volume</label>
+                            <div class="settings-slider-wrap">
+                                <input id="settings-master-volume" type="range" min="0" max="100" value="100">
+                                <span id="settings-master-volume-val">100%</span>
+                            </div>
+                        </div>
+                        <div class="settings-row">
+                            <label for="settings-music-toggle">Music-Box Theme</label>
+                            <button id="settings-music-toggle" type="button" class="parchment-pill">ON</button>
+                        </div>
+                        <div class="settings-row">
+                            <label for="settings-music-volume">Music Volume</label>
+                            <div class="settings-slider-wrap">
+                                <input id="settings-music-volume" type="range" min="0" max="100" value="85">
+                                <span id="settings-music-volume-val">85%</span>
+                            </div>
+                        </div>
+                        <div class="settings-row">
+                            <label for="settings-sfx-volume">Sound Effects</label>
+                            <div class="settings-slider-wrap">
+                                <input id="settings-sfx-volume" type="range" min="0" max="100" value="85">
+                                <span id="settings-sfx-volume-val">85%</span>
+                            </div>
+                        </div>
+                        <div class="settings-row">
+                            <label for="settings-ambient-volume">Winter Ambience</label>
+                            <div class="settings-slider-wrap">
+                                <input id="settings-ambient-volume" type="range" min="0" max="100" value="80">
+                                <span id="settings-ambient-volume-val">80%</span>
+                            </div>
+                        </div>
+                        <div class="settings-row">
+                            <label for="settings-voice-toggle">Voice Acting</label>
+                            <button id="settings-voice-toggle" type="button" class="parchment-pill">ON</button>
+                        </div>
+                        <div class="settings-row">
+                            <label for="settings-dialogue-volume">Dialogue Volume</label>
+                            <div class="settings-slider-wrap">
+                                <input id="settings-dialogue-volume" type="range" min="0" max="100" value="90">
+                                <span id="settings-dialogue-volume-val">90%</span>
+                            </div>
+                        </div>
+                        <div class="settings-row">
+                            <span>Saved Chronicles</span>
+                            <button id="settings-open-saves" type="button" class="parchment-pill">Save Directory (P)</button>
+                        </div>
+                    </div>
+                    <p class="settings-controls-note">WASD Move &middot; Shift Sprint &middot; Space Jump &middot; E Interact &middot; M Map &middot; B Book &middot; P Saves</p>
+                    <button id="title-settings-close" type="button" class="storybook-close-btn">Close</button>
+                </div>
+            </div>
+            <div id="title-info-modal" class="storybook-modal" role="dialog" aria-modal="true" aria-labelledby="title-info-title">
+                <div class="storybook-page">
+                    <div class="storybook-ornament" aria-hidden="true">&#10052; &#10022; &#10052;</div>
+                    <small class="storybook-eyebrow">PASCHIA CHRONICLE</small>
+                    <h2 id="title-info-title">About</h2>
+                    <div id="title-info-body" class="storybook-body"></div>
+                    <button id="title-info-close" type="button" class="storybook-close-btn">Close</button>
+                </div>
+            </div>
+        </main>
+        <div id="boot-loader-screen" class="visible" role="status" aria-live="polite" aria-label="Loading A Christmas Story">
+            <canvas id="boot-loader-snow" aria-hidden="true"></canvas>
+            <div class="boot-loader-glow" aria-hidden="true"></div>
+            <div class="boot-loader-content">
+                <div class="boot-loader-star" aria-hidden="true">&#10022;</div>
+                <p class="boot-loader-eyebrow">PASCHIA CHRONICLE</p>
+                <div class="boot-loader-bar" aria-hidden="true">
+                    <div id="boot-loader-fill"></div>
+                </div>
+                <div class="boot-loader-meta">
+                    <span id="boot-loader-stage">Preparing Paschia...</span>
+                    <span id="boot-loader-pct">0%</span>
+                </div>
+            </div>
+        </div>
+        <div id="welcome-screen" role="dialog" aria-modal="true" aria-labelledby="welcome-heading">
+            <canvas id="welcome-snow-canvas" aria-hidden="true"></canvas>
+            <div class="welcome-glow" aria-hidden="true"></div>
+            <div class="welcome-content">
+                <p id="welcome-heading" class="welcome-eyebrow">A LITTLE NOTE BEFORE WE BEGIN</p>
+                <div class="welcome-rule" aria-hidden="true"><span></span><i>&#10022;</i><span></span></div>
+                <p class="welcome-message">For the best experience, we recommend playing in fullscreen with sound on.</p>
+                <p class="welcome-support">Settle in. Let the snow fall. And step into a little Christmas magic.</p>
+                <div class="welcome-actions">
+                    <button id="welcome-begin-btn" type="button" class="welcome-primary-btn">
+                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+                            <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+                            <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+                            <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+                        </svg>
+                        <span>LET&rsquo;S BEGIN</span>
+                    </button>
+                    <button id="welcome-windowed-btn" type="button" class="welcome-secondary-btn">Continue without fullscreen</button>
+                </div>
+            </div>
+        </div>
+        <div id="opening-credits" aria-label="Opening credits" style="display: none;">
+            <canvas id="opening-credits-canvas" aria-hidden="true"></canvas>
+            <div class="opening-credit-stage">
+                <p id="opening-credit-text" aria-live="polite"></p>
+            </div>
+            <div id="opening-star-veil" aria-hidden="true"></div>
+            <button id="opening-credits-skip" type="button">PRESS ANY KEY TO SKIP</button>
+        </div>
+        <div id="golden-loader" aria-live="polite">
+            <div class="hearth-scene" aria-hidden="true">
+                <span class="hearth-window"></span>
+                <span class="hearth-window-rays"></span>
+                <span class="hearth-shelf"></span>
+                <span class="hearth-glow"></span>
+            </div>
+            <canvas id="golden-loader-canvas"></canvas>
+            <div class="golden-loader-inner">
+                <header class="golden-loader-header">
+                    <h1 class="golden-loader-title">A BOWL FOR RASHIA</h1>
+                    <div class="golden-loader-divider" aria-hidden="true"><span></span><i>&#10022;</i><span></span></div>
+                    <p class="golden-loader-subtitle">Somewhere, warmth is waiting to be found.</p>
+                </header>
+
+                <div class="golden-bowl-wrap" aria-hidden="true">
+                    <svg class="golden-bowl-svg" viewBox="0 0 110 88" width="84" height="68" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="soupBowlGrad" x1="20" y1="42" x2="90" y2="76" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#f8ebd0" />
+                                <stop offset="55%" stop-color="#e8cfa0" />
+                                <stop offset="100%" stop-color="#c69d63" />
+                            </linearGradient>
+                            <radialGradient id="soupBrothGrad" cx="46%" cy="42%" r="58%">
+                                <stop offset="0%" stop-color="#ffe18c" />
+                                <stop offset="65%" stop-color="#e5a63a" />
+                                <stop offset="100%" stop-color="#b8721b" />
+                            </radialGradient>
+                        </defs>
+                        <!-- Gentle rising steam wisps -->
+                        <path class="steam s1" d="M39 34 C35 26, 43 19, 39 11" stroke="#fff4d6" stroke-width="1.8" stroke-linecap="round" />
+                        <path class="steam s2" d="M55 31 C51 22, 59 15, 55 6" stroke="#fff4d6" stroke-width="2" stroke-linecap="round" />
+                        <path class="steam s3" d="M71 34 C67 26, 75 19, 71 11" stroke="#fff4d6" stroke-width="1.8" stroke-linecap="round" />
+                        <!-- Subtle table shadow -->
+                        <ellipse cx="55" cy="79" rx="28" ry="4" fill="rgba(26, 12, 3, 0.34)" />
+                        <!-- Bowl foot -->
+                        <path d="M40 73 H70 L67 78 H43 Z" fill="#b88b50" />
+                        <!-- Handcrafted ceramic bowl body -->
+                        <path d="M18 44 H92 C90 63, 76 74, 55 74 C34 74, 20 63, 18 44 Z" fill="url(#soupBowlGrad)" stroke="#9a672b" stroke-width="1.5" />
+                        <!-- Decorative stoneware band -->
+                        <path d="M23 53 Q55 58 87 53" stroke="rgba(148, 86, 30, 0.42)" stroke-width="1.6" stroke-linecap="round" />
+                        <!-- Warm golden soup surface -->
+                        <ellipse cx="55" cy="44" rx="37" ry="8.5" fill="#f2dfc0" stroke="#9a672b" stroke-width="1.4" />
+                        <ellipse cx="55" cy="44.5" rx="32.5" ry="6.2" fill="url(#soupBrothGrad)" />
+                        <!-- Delicate floating herb leaf & broth shimmer -->
+                        <ellipse cx="44" cy="43.5" rx="5.5" ry="1.6" fill="rgba(255, 246, 214, 0.55)" />
+                        <path d="M58 45 C61 42.5, 65.5 42.8, 67 44.8 C64.5 46.2, 60.5 46.2, 58 45 Z" fill="#4f7c42" />
+                    </svg>
+                </div>
+
+                <div class="golden-loader-progress">
+                    <div class="golden-loader-meta">
+                        <span id="golden-loader-task">Preparing Rashia&rsquo;s kitchen...</span>
+                        <span id="golden-loader-pct">0%</span>
+                    </div>
+                    <div class="golden-loader-bar">
+                        <div id="golden-loader-fill"></div>
+                    </div>
+                </div>
+
+                <p id="golden-loader-hint"></p>
+                <button id="golden-loader-continue" type="button" hidden>Continue anyway</button>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+</body>

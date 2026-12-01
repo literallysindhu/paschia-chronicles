@@ -1,0 +1,458 @@
+{
+  "questId": "cook-rashia-soup",
+  "questTitle": "A Bowl for Rashia",
+  "globalWarmthGainOnJoy": 0.05,
+  "lookAround": {
+    "keyCode": "Tab",
+    "keyLabel": "Tab",
+    "durationSeconds": 2.2,
+    "controlsHintSuffix": "Hold Tab to look around",
+    "stationLabels": {
+      "firebox": "Wood Stove",
+      "soupPot": "Red Soup Pot",
+      "spoonRail": "Wooden Spoon & Ladle",
+      "woodBox": "Wood Box",
+      "matches": "Matches",
+      "waterBucket": "Water Bucket",
+      "waterBarrel": "Water Barrel (Refill)",
+      "prepCounter": "Chopping Board & Knife",
+      "mortar": "Mortar & Pestle (Thyme)",
+      "pantry": "Sage Pantry",
+      "servingTray": "Serving Bowl & Tray"
+    }
+  },
+  "objectives": {
+    "goToKitchen": "Cook the soup in Rashia's kitchen",
+    "stepFormat": "Step {step} of 9: {label}",
+    "takeToRashia": "Take the soup to Rashia"
+  },
+  "stepLabels": [
+    "Light the wood stove",
+    "Fill the soup pot with water",
+    "Chop the vegetables on the board",
+    "Crush the winter thyme",
+    "Add the prepared ingredients to the pot",
+    "Stir the soup gently",
+    "Let the soup simmer",
+    "Taste the soup and find the missing joy",
+    "Ladle and serve Rashia's soup"
+  ],
+  "stepWayfinding": [
+    "Step 1: Light the stove. Woodbox and matches: right of the stove.",
+    "Step 2: Fill the pot. Water bucket: between prep counter and stove.",
+    "Step 3: Chop vegetables. Chopping board and knife: centered on prep counter.",
+    "Step 4: Crush the thyme. Mortar and pestle: right of the chopping board.",
+    "Step 5: Add to pot. Red soup pot: front plate of the stove.",
+    "Step 6: Stir the soup. Wooden spoon: on the rail left of the stove.",
+    "Step 7: Simmer the soup. Red soup pot: front plate of the stove.",
+    "Step 8: Taste the soup. Red soup pot: front plate of the stove.",
+    "Step 9: Serve the soup. Clean bowl and tray: table near the archway."
+  ],
+  "missingIngredientsPrefix": "You still need: ",
+  "hints": {
+    "needIngredients": "Gather all five forest ingredients before cooking.",
+    "lightStoveFirst": "Light the stove first.",
+    "openFireboxFirst": "Open the stove firebox door first.",
+    "addKindlingFirst": "Place kindling from the wood box into the stove first.",
+    "addLogsFirst": "Add two split logs from the wood box first.",
+    "strikeMatchNow": "Hold E on the matches or stove to strike a flame.",
+    "crackIceFirst": "Crack the ice on the water bucket first.",
+    "fillPotFirst": "Fill the soup pot with water first.",
+    "chopFirst": "Chop the vegetables on the chopping board first.",
+    "crushThymeFirst": "Crush the winter thyme in the mortar right of the chopping board first.",
+    "addBowlsFirst": "Add all prepared bowls into the red soup pot first.",
+    "stirFirst": "Stir the soup pot with the wooden spoon first.",
+    "simmerFirst": "Let the soup simmer on the stove first.",
+    "tasteFirst": "Taste the soup at the pot first.",
+    "serveAtTray": "Use the ladle on the pot or tray to fill Rashia's bowl.",
+    "alreadyDone": "That step is already finished."
+  },
+  "prompts": {
+    "openFirebox": "open the stove firebox door",
+    "placeKindling": "place kindling into the stove",
+    "placeLog": "place a split log into the stove ({done}/2)",
+    "strikeMatch": "Hold E to strike a match and light the stove",
+    "crackIce": "crack the ice on the water bucket",
+    "scoopWater": "Hold E to scoop a ladle of water ({bucket}/6 left)",
+    "pourWater": "pour water into the red stockpot ({pot}/4 ladles)",
+    "refillBucket": "Hold E to refill the water bucket from the barrel",
+    "thatsPlenty": "That's plenty.",
+    "fillPot": "Hold E to ladle water into the soup pot",
+    "chopItem": "chop {name} on the board ({taps}/6)",
+    "crushThyme": "crush the winter thyme in the mortar ({taps}/4)",
+    "addBowl": "add {name} to the red soup pot ({done}/5)",
+    "stirPot": "Hold E to stir the soup with the wooden spoon",
+    "startSimmer": "let the soup simmer",
+    "tasteFirst": "taste the soup with the spoon",
+    "tasteAgain": "taste the golden soup",
+    "fillBowl": "ladle golden soup into Rashia's bowl",
+    "pickupSoup": "pick up Rashia's bowl of soup"
+  },
+  "ingredientNames": {
+    "potatoes": "Winter Potatoes",
+    "carrots": "Golden Carrots",
+    "leeks": "Frost Leeks",
+    "mushrooms": "Hearthcap Mushrooms",
+    "thyme": "Winter Thyme"
+  },
+  "stepThoughts": {
+    "1": "(Fire's going. Even this old iron remembers how to be warm.)",
+    "2": "(Cold water, straight from the bucket. Better than an empty pot.)",
+    "3": "(Not the neatest slices in Paschia, but they will do.)",
+    "4": "(Smells like pine needles and frost.)",
+    "5": "(Everything in. Now it actually looks like soup.)",
+    "6": "(Slow circles. Like Elfie did with the cocoa.)",
+    "7": "(Even the window frost is letting go.)",
+    "8": "(...Warm.)",
+    "9": "(Careful now. Do not spill a drop.)"
+  },
+  "rashiaBarks": {
+    "afterStoveLit": "...mm? Is someone making a fire...?",
+    "afterAddPot": "Something smells nice...",
+    "afterJoy": "...thank you..."
+  },
+  "bedsideInteractions": {
+    "rashiaWhileCooking": "Take your time. Murph's keeping me company.",
+    "murphAtBedside": "*Chuff...* (Murph nuzzles your hand softly, his fluffy tail thumping against the rug beside Rashia's bed.)"
+  },
+  "flavour": {
+    "backDoor": "The back door is frozen shut.",
+    "pantry": "Labelled jars of salt, pepper, bay leaves, a red-lidded tin of tea, and a nearly empty sugar jar.",
+    "breadBox": "The bread box is completely bare.",
+    "washBasin": "A battered copper wash basin, cold to the touch.",
+    "mouseHole": "A tiny arched mouse-hole along the baseboard. Nobody is peeking out today.",
+    "clock": "The small wooden wall clock ticks softly in the quiet kitchen.",
+    "drawing": "Another crayon drawing by Rashia: a steaming red bowl with golden squiggles rising from it.",
+    "apron": "A faded blue apron with red trim hangs neatly beside a child's tiny stool."
+  },
+  "serving": {
+    "toast": "Received: Rashia's Soup",
+    "rashiaPlaceholderLine": "(I should bring it to her.)"
+  },
+  "introCutscene": {
+    "id": "rashia-kitchen-intro",
+    "lines": {
+      "grinch_start": {
+        "speaker": "Grinch",
+        "text": "(Right. Soup. How hard can it be?)",
+        "thought": true
+      }
+    },
+    "steps": [
+      { "type": "callback", "name": "placeIngredientBasket" },
+      {
+        "type": "cameraMove",
+        "position": [84.95, 1.56, 26.1],
+        "lookAt": [86.45, 1.05, 27.45],
+        "fov": 52,
+        "duration": 1.15,
+        "easing": "inOutCubic"
+      },
+      { "type": "sfx", "name": "rashiaCough" },
+      {
+        "type": "cameraMove",
+        "position": [85.15, 1.5, 26.2],
+        "lookAt": [86.5, 0.96, 23.25],
+        "fov": 48,
+        "duration": 1.25,
+        "easing": "inOutCubic"
+      },
+      { "type": "dialogue", "lineId": "grinch_start" }
+    ]
+  },
+  "murphBedsideCutscene": {
+    "id": "murph-rashia-bedside",
+    "lines": {
+      "rashia_hello": {
+        "speaker": "Rashia",
+        "text": "Oh... hello, little fox."
+      },
+      "rashia_warm": {
+        "speaker": "Rashia",
+        "text": "You're so warm."
+      },
+      "grinch_archway": {
+        "speaker": "Grinch",
+        "text": "(...Even the fox knows what she needs.)",
+        "thought": true
+      }
+    },
+    "steps": [
+      { "type": "callback", "name": "murphTrotToBedside" },
+      {
+        "type": "cameraMove",
+        "position": [84.85, 1.44, 24.9],
+        "lookAt": [86.35, 0.85, 23.4],
+        "fov": 46,
+        "duration": 1.35,
+        "easing": "inOutCubic"
+      },
+      { "type": "callback", "name": "rashiaStartledThenHappy" },
+      { "type": "dialogue", "lineId": "rashia_hello" },
+      { "type": "callback", "name": "murphNuzzleRashia" },
+      { "type": "vignette", "mode": "warm" },
+      { "type": "dialogue", "lineId": "rashia_warm" },
+      {
+        "type": "cameraMove",
+        "position": [85.15, 1.54, 25.65],
+        "lookAt": [86.25, 0.88, 23.5],
+        "fov": 50,
+        "duration": 1.15,
+        "easing": "inOutCubic"
+      },
+      { "type": "dialogue", "lineId": "grinch_archway" },
+      { "type": "vignette", "mode": "none" },
+      { "type": "callback", "name": "finalizeMurphBedside" }
+    ]
+  },
+  "simmerCutscene": {
+    "id": "rashia-soup-simmer",
+    "lines": {
+      "rashia_home": {
+        "speaker": "Rashia",
+        "text": "...that smells like home."
+      }
+    },
+    "steps": [
+      { "type": "vignette", "mode": "warm" },
+      { "type": "callback", "name": "simmerStageWarming" },
+      {
+        "type": "cameraMove",
+        "position": [85.2, 1.5, 27.0],
+        "lookAt": [86.46, 1.08, 27.44],
+        "fov": 46,
+        "duration": 2.2,
+        "easing": "inOutCubic"
+      },
+      { "type": "wait", "duration": 1.2 },
+      {
+        "type": "cameraMove",
+        "position": [85.15, 1.54, 28.05],
+        "lookAt": [85.15, 1.72, 29.85],
+        "fov": 50,
+        "duration": 2.0,
+        "easing": "inOutCubic"
+      },
+      { "type": "callback", "name": "simmerRashiaHopeful" },
+      {
+        "type": "cameraMove",
+        "position": [84.9, 1.4, 24.6],
+        "lookAt": [86.3, 0.88, 23.5],
+        "fov": 44,
+        "duration": 1.7,
+        "easing": "inOutCubic"
+      },
+      { "type": "dialogue", "lineId": "rashia_home" },
+      {
+        "type": "cameraMove",
+        "position": [85.25, 1.52, 27.1],
+        "lookAt": [86.46, 1.08, 27.44],
+        "fov": 50,
+        "duration": 1.4,
+        "easing": "inOutCubic"
+      },
+      { "type": "vignette", "mode": "none" },
+      { "type": "callback", "name": "completeSimmerStep" }
+    ]
+  },
+  "memoryCutscene": {
+    "id": "rashia-soup-memory",
+    "lines": {
+      "grinch_nothing": {
+        "speaker": "Grinch",
+        "text": "(Warm water. Nothing else. It tastes of... nothing.)",
+        "thought": true
+      },
+      "grinch_warm": {
+        "speaker": "Grinch",
+        "text": "(...Warm.)",
+        "thought": true
+      }
+    },
+    "memories": [
+      { "id": "arthur", "caption": "Arthur's smile at the market stall..." },
+      { "id": "sindhu", "caption": "Elfie welcoming you in with warm cocoa..." },
+      { "id": "children", "caption": "Children laughing in the snowfall..." },
+      { "id": "rashia", "caption": "...I wish I had a little soup..." }
+    ],
+    "steps": [
+      {
+        "type": "cameraMove",
+        "position": [85.38, 1.48, 27.44],
+        "lookAt": [86.46, 1.06, 27.44],
+        "fov": 44,
+        "duration": 0.9,
+        "easing": "inOutCubic"
+      },
+      { "type": "dialogue", "lineId": "grinch_nothing" },
+      { "type": "callback", "name": "murphTiltHead" },
+      { "type": "wait", "duration": 0.7 },
+      { "type": "vignette", "mode": "warm" },
+      { "type": "sfx", "name": "colourWave" },
+      { "type": "callback", "name": "flashMemoryArthur" },
+      { "type": "wait", "duration": 1.65 },
+      { "type": "callback", "name": "flashMemorySindhu" },
+      { "type": "wait", "duration": 1.65 },
+      { "type": "callback", "name": "flashMemoryChildren" },
+      { "type": "wait", "duration": 1.65 },
+      { "type": "callback", "name": "flashMemoryRashia" },
+      { "type": "wait", "duration": 1.75 },
+      { "type": "callback", "name": "clearMemoryFlash" },
+      { "type": "callback", "name": "bloomSoupJoy" },
+      { "type": "wait", "duration": 1.5 },
+      { "type": "vignette", "mode": "none" },
+      { "type": "callback", "name": "completeMemorySequence" }
+    ]
+  },
+  "deliveryBeat": {
+    "prompt": "Press E: Give soup to Rashia",
+    "warmthGain": 0.15,
+    "warmthCap": 0.82,
+    "checkpointName": "checkpoint: soup-delivered",
+    "nextObjective": "Something is falling from the Hero Tree...",
+    "afterDeliveryLine": "Thank you again for the soup, Mister Grinch. I feel so much warmer already.",
+    "wishFall": {
+      "tagId": "rashia",
+      "tagText": "I wish for a warm bowl of soup, and for the Grinch to have a Christmas too.",
+      "tagPreview": "A warm bowl of soup, and for the Grinch..."
+    },
+    "bedsideCutscene": {
+      "id": "rashia-soup-delivery",
+      "skippable": true,
+      "letterbox": true,
+      "lines": {
+        "rashia_1": {
+          "speaker": "Rashia",
+          "text": "...It's warm. It tastes like home."
+        },
+        "rashia_2": {
+          "speaker": "Rashia",
+          "text": "Thank you, Mister Grinch."
+        },
+        "rashia_3": {
+          "speaker": "Rashia",
+          "text": "Everyone says you're mean. But... you're a nice person. Thank you for making Christmas a little warmer for me."
+        },
+        "grinch_nice": {
+          "speaker": "Grinch",
+          "text": "(...Nice. Huh.)",
+          "thought": true
+        }
+      },
+      "steps": [
+        {
+          "type": "cameraMove",
+          "position": [84.72, 1.44, 22.54],
+          "lookAt": [86.42, 0.94, 23.25],
+          "fov": 46,
+          "duration": 0.7,
+          "easing": "inOutCubic"
+        },
+        { "type": "callback", "name": "beginRashiaSitUp" },
+        {
+          "type": "cameraMove",
+          "position": [85.18, 1.18, 22.84],
+          "lookAt": [86.42, 0.95, 23.25],
+          "fov": 44,
+          "duration": 2.4,
+          "easing": "inOutCubic"
+        },
+        { "type": "callback", "name": "handSoupToRashia" },
+        {
+          "type": "cameraMove",
+          "position": [85.64, 1.12, 23.02],
+          "lookAt": [86.24, 0.92, 23.25],
+          "fov": 38,
+          "duration": 1.0,
+          "easing": "inOutCubic"
+        },
+        { "type": "wait", "duration": 0.45 },
+        { "type": "callback", "name": "rashiaTakeSip" },
+        { "type": "vignette", "mode": "warm" },
+        {
+          "type": "cameraMove",
+          "position": [85.72, 1.18, 23.1],
+          "lookAt": [86.38, 1.02, 23.25],
+          "fov": 36,
+          "duration": 1.1,
+          "easing": "inOutCubic"
+        },
+        { "type": "callback", "name": "rashiaFinishSip" },
+        {
+          "type": "cameraMove",
+          "position": [85.08, 1.42, 22.66],
+          "lookAt": [86.38, 0.98, 23.25],
+          "fov": 44,
+          "duration": 0.75,
+          "easing": "inOutCubic"
+        },
+        { "type": "callback", "name": "softVoiceMurmur" },
+        { "type": "dialogue", "lineId": "rashia_1" },
+        { "type": "wait", "duration": 0.75 },
+        { "type": "callback", "name": "softVoiceMurmur" },
+        { "type": "dialogue", "lineId": "rashia_2" },
+        { "type": "wait", "duration": 0.65 },
+        { "type": "callback", "name": "softVoiceMurmur" },
+        { "type": "dialogue", "lineId": "rashia_3" },
+        { "type": "wait", "duration": 0.75 },
+        { "type": "dialogue", "lineId": "grinch_nice" },
+        { "type": "callback", "name": "triggerDeliveryWarmthWave" },
+        { "type": "sfx", "name": "colourWave" },
+        {
+          "type": "cameraMove",
+          "position": [84.32, 1.52, 22.22],
+          "lookAt": [86.25, 1.02, 23.25],
+          "fov": 52,
+          "duration": 2.4,
+          "easing": "inOutCubic"
+        },
+        { "type": "vignette", "mode": "none" },
+        { "type": "callback", "name": "finalizeSoupDelivered" }
+      ]
+    },
+    "wishFallCutscene": {
+      "id": "rashia-wish-fall",
+      "skippable": true,
+      "letterbox": true,
+      "lines": {
+        "wish_card": {
+          "speaker": "Rashia's Wish Tag",
+          "text": "\"I wish for a warm bowl of soup, and for the Grinch to have a Christmas too.\""
+        },
+        "grinch_wished": {
+          "speaker": "Grinch",
+          "text": "(...She wished for me too?)",
+          "thought": true
+        }
+      },
+      "steps": [
+        {
+          "type": "cameraMove",
+          "position": [-37.65, 2.2, 32.55],
+          "lookAt": [-37.65, 2.15, 34.9],
+          "fov": 44,
+          "duration": 0.05,
+          "easing": "linear"
+        },
+        { "type": "vignette", "mode": "warm" },
+        { "type": "callback", "name": "beginWishTagFall" },
+        { "type": "sfx", "name": "colourWave" },
+        {
+          "type": "cameraMove",
+          "position": [-37.65, 1.18, 32.75],
+          "lookAt": [-37.65, 0.36, 34.3],
+          "fov": 42,
+          "duration": 4.2,
+          "easing": "inOutCubic"
+        },
+        { "type": "wait", "duration": 0.5 },
+        { "type": "dialogue", "lineId": "wish_card" },
+        { "type": "dialogue", "lineId": "grinch_wished" },
+        { "type": "music", "action": "goldenSwell" },
+        { "type": "golden", "text": "Christmas is about Helping", "duration": 3.4 },
+        { "type": "vignette", "mode": "none" },
+        { "type": "callback", "name": "finalizeWishFallen" }
+      ]
+    }
+  }
+}

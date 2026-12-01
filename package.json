@@ -1,0 +1,17 @@
+{
+  "name": "a-christmas-story",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "voice:extract": "node scripts/voice/extract-dialogue.mjs",
+    "voice:generate": "node scripts/voice/generate-voices.mjs",
+    "voice:manifest": "node scripts/voice/generate-voices.mjs --manifest-only",
+    "voice:audit": "node scripts/voice/generate-voices.mjs --audit"
+  },
+  "dependencies": { "three": "^0.170.0" },
+  "devDependencies": { "@types/three": "^0.170.0", "typescript": "^5.6.3", "vite": "^6.0.0" }
+}

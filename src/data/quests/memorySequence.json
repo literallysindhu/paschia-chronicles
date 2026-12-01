@@ -1,0 +1,121 @@
+{
+  "id": "step8-memory-flashback-3d",
+  "eyelidFadeMs": 320,
+  "monologueAudioUrl": "/audio/dialogue/grinch/grinch_final_realization_monologue.mp3",
+  "monologueDurationSec": 59.56,
+  "underwaterStartSec": 50.65,
+  "underwaterEndSec": 60.2,
+  "introLine": {
+    "speaker": "Grinch",
+    "text": "(Warm water. Nothing else. It tastes of... nothing.)",
+    "thought": true
+  },
+  "monologueSubtitles": [
+    { "startSec": 0.0, "endSec": 2.2, "text": "Funny..." },
+    { "startSec": 2.9, "endSec": 4.75, "text": "I remember that man at the market." },
+    { "startSec": 5.15, "endSec": 9.65, "text": "He hadn't a single coin to his name... and yet, she gave him bread and soup." },
+    { "startSec": 9.9, "endSec": 10.8, "text": "Just like that." },
+    { "startSec": 11.05, "endSec": 12.25, "text": "Didn't even think twice." },
+    { "startSec": 12.8, "endSec": 13.85, "text": "And Elfie..." },
+    { "startSec": 14.15, "endSec": 15.95, "text": "She was going to make hot chocolate for me." },
+    { "startSec": 16.2, "endSec": 17.6, "text": "Didn't even know who I was." },
+    { "startSec": 17.9, "endSec": 19.65, "text": "Just... invited me in." },
+    { "startSec": 20.1, "endSec": 21.0, "text": "And the town..." },
+    { "startSec": 21.3, "endSec": 23.95, "text": "Everyone gathered around that ridiculous tree." },
+    { "startSec": 24.2, "endSec": 27.0, "text": "Laughing. Singing. Smiling at one another." },
+    { "startSec": 27.3, "endSec": 29.55, "text": "As though they hadn't a single thing to worry about." },
+    { "startSec": 29.9, "endSec": 31.25, "text": "They looked... happy." },
+    { "startSec": 31.65, "endSec": 32.65, "text": "Really happy." },
+    { "startSec": 33.0, "endSec": 34.15, "text": "And Rashia..." },
+    { "startSec": 34.65, "endSec": 35.75, "text": "Just a little girl." },
+    { "startSec": 36.0, "endSec": 37.45, "text": "All alone in that bed." },
+    { "startSec": 37.75, "endSec": 39.75, "text": "Nothing but a glass of water beside her." },
+    { "startSec": 40.0, "endSec": 41.15, "text": "And all she wanted..." },
+    { "startSec": 41.4, "endSec": 42.8, "text": "Was a bowl of soup." },
+    { "startSec": 43.55, "endSec": 44.75, "text": "I stole their star." },
+    { "startSec": 45.05, "endSec": 46.75, "text": "I took away all that warmth..." },
+    { "startSec": 47.1, "endSec": 47.95, "text": "And somehow..." },
+    { "startSec": 48.2, "endSec": 50.45, "text": "They were still kinder than I ever was." },
+    { "startSec": 50.9, "endSec": 51.75, "text": "Perhaps..." },
+    { "startSec": 51.9, "endSec": 54.3, "text": "Perhaps Christmas was never in that star." },
+    { "startSec": 54.55, "endSec": 56.15, "text": "Perhaps it was in them all along." },
+    { "startSec": 56.45, "endSec": 57.25, "text": "And perhaps..." },
+    { "startSec": 57.55, "endSec": 59.35, "text": "I've been looking in the wrong place." }
+  ],
+  "postGoldenLine": {
+    "id": "grinch_kitchen_warm",
+    "speaker": "Grinch",
+    "text": "(...Warm.)",
+    "thought": true,
+    "fallbackDurationMs": 1400
+  },
+  "clips": [
+    {
+      "id": "arthur",
+      "sceneId": "market",
+      "caption": "Arthur receiving a hot loaf and soup at the market stall...",
+      "startSec": 0.0,
+      "endSec": 12.55,
+      "durationSec": 12.55,
+      "cameraStart": [4.85, 1.54, 54.65],
+      "cameraEnd": [5.78, 1.48, 55.48],
+      "lookAt": [7.05, 1.28, 57.95],
+      "fov": 46,
+      "warmth": 0.92,
+      "actors": {
+        "arthur": { "startExpression": "sad", "endExpression": "happy", "transitionAt": 0.62 },
+        "shopkeeper": { "expression": "warm-smile" }
+      }
+    },
+    {
+      "id": "sindhu",
+      "sceneId": "cottage",
+      "caption": "Elfie's bright smile, holding out two steaming mugs of cocoa...",
+      "startSec": 12.55,
+      "endSec": 19.95,
+      "durationSec": 7.4,
+      "cameraStart": [-39.4, 1.5, 31.85],
+      "cameraEnd": [-39.55, 1.44, 32.55],
+      "lookAt": [-39.75, 1.24, 34.15],
+      "fov": 46,
+      "warmth": 0.95,
+      "actors": {
+        "sindhu": { "expression": "sindhu-happy", "position": [-39.75, 0.08, 34.15] }
+      }
+    },
+    {
+      "id": "children",
+      "sceneId": "street",
+      "caption": "Children laughing in the snowfall, Paschia gathered together...",
+      "startSec": 19.95,
+      "endSec": 32.85,
+      "durationSec": 12.9,
+      "cameraStart": [-2.8, 1.62, 51.6],
+      "cameraEnd": [2.4, 1.58, 52.8],
+      "lookAt": [0.0, 1.22, 57.6],
+      "fov": 50,
+      "warmth": 0.95,
+      "actors": {
+        "townsfolkCircleCenter": [0.0, 0.0, 57.6],
+        "townsfolkRadius": 2.4
+      }
+    },
+    {
+      "id": "rashia",
+      "sceneId": "rashia",
+      "caption": "Rashia, small and smiling beside warm little Murph...",
+      "startSec": 32.85,
+      "endSec": 50.65,
+      "durationSec": 17.8,
+      "cameraStart": [85.15, 1.44, 22.85],
+      "cameraEnd": [85.52, 1.36, 23.02],
+      "lookAt": [86.42, 0.96, 23.25],
+      "fov": 44,
+      "warmth": 0.72,
+      "actors": {
+        "rashia": { "expression": "small-smile" },
+        "murph": { "mood": "happy" }
+      }
+    }
+  ]
+}

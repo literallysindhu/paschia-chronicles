@@ -1,0 +1,59 @@
+{
+  "version": 2,
+  "notes": "Centralized pronunciation dictionary and speech-clarity overrides applied automatically during studio voice generation. Keeps canonical pronunciation of fictional names consistent across all characters and prevents unnatural word blending.",
+  "lexicon": {
+    "Elfie": {
+      "ipa": "ˈɛl.fi",
+      "phonetic": "EL-fee",
+      "spokenOverride": "Elfie",
+      "notes": "Bright, warm two-syllable name; pure native English voices articulate this naturally."
+    },
+    "Rashia": {
+      "ipa": "ˈrɑː.ʃə",
+      "phonetic": "RAH-shuh",
+      "spokenOverride": "Rahsha",
+      "notes": "Soft 'sh' sound; prevents 'ray-shee-uh' mispronunciation."
+    },
+    "Murph": {
+      "ipa": "mɜːrf",
+      "phonetic": "MURF",
+      "spokenOverride": "Murph",
+      "notes": "Crisp, warm single syllable."
+    },
+    "Paschia": {
+      "ipa": "ˈpɑːs.ki.ə",
+      "phonetic": "PAHS-kee-uh",
+      "spokenOverride": "Pahskia",
+      "notes": "Consistent village pronunciation across every character and narration line."
+    },
+    "Pinewhistle Wood": {
+      "ipa": "ˈpaɪn.wɪs.əl wʊd",
+      "phonetic": "PINE-wiss-ul Wood",
+      "spokenOverride": "Pine-whistle Wood",
+      "notes": "Hyphen keeps 'pine' and 'whistle' cleanly articulated without slurring."
+    },
+    "Arthur": {
+      "ipa": "ˈɑːr.θər",
+      "phonetic": "AR-ther",
+      "spokenOverride": "Arthur",
+      "notes": "Classic warm pronunciation."
+    }
+  },
+  "phraseClarityOverrides": [
+    {
+      "pattern": "\\bCome in,\\s*come in!",
+      "replacement": "Come in... come in!",
+      "reason": "Prevents rapid word blending into 'komin, komin'."
+    },
+    {
+      "pattern": "\\bcome in\\b",
+      "replacement": "come in",
+      "reason": "Native single-locale English voices articulate 'come in' clearly."
+    },
+    {
+      "pattern": "\\bPinewhistle\\b",
+      "replacement": "Pine-whistle",
+      "reason": "Clear compound-word boundary."
+    }
+  ]
+}

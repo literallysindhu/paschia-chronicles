@@ -1,0 +1,16 @@
+{
+  "title": "A Bowl for Rashia",
+  "hints": [
+    "Hold E to gather and stir",
+    "Press B to open the Recipe Book",
+    "Hold Tab to label tools in the kitchen",
+    "Murph loves a quiet moment by the hearth"
+  ],
+  "taskLabels": {
+    "assets": "Preparing Rashia's kitchen...",
+    "props": "Gathering ingredients...",
+    "shaders": "Stirring a little warmth into the winter...",
+    "audio": "Warming the hearth and music box...",
+    "ready": "Almost ready to serve..."
+  }
+}
